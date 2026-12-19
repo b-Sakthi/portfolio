@@ -1,6 +1,7 @@
 import { ArrowDownRight, ArrowUpRight, Download, Mail, MapPin } from "lucide-react";
 import Link from "next/link";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
+import { ProjectImage } from "@/components/ProjectImage";
 import { siteConfig } from "@/lib/site-config";
 
 export function HeroSection() {
@@ -120,14 +121,12 @@ export function HeroSection() {
                   </div>
 
                   <div className="mt-2.5 overflow-hidden rounded-[8px] border border-[#242424] bg-[#0E091A]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/images/projects/linlearn-preview.png"
+                    <ProjectImage
+                      src="/images/projects/linlearn-preview.jpg"
                       alt="LinLearn Linux and DevOps training platform dashboard preview"
-                      width={480}
-                      height={230}
-                      loading="lazy"
-                      decoding="async"
+                      width={1024}
+                      height={499}
+                      loading="eager"
                       className="h-24 sm:h-28 w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
                     />
                   </div>

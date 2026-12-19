@@ -1,4 +1,5 @@
 import type { ProjectSlug } from "@/lib/projects";
+import { ProjectImage } from "@/components/ProjectImage";
 
 interface ProjectVisualProps {
   slug: ProjectSlug;
@@ -21,15 +22,13 @@ export function ProjectVisual({ slug, title }: ProjectVisualProps) {
       {slug === "linlearn" && (
         <div className="flex h-full flex-col justify-between">
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0E091A]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <ProjectImage
               src="/images/projects/linlearn-preview.jpg"
               alt="LinLearn dashboard showing the sidebar with XP and learning progress, Ubuntu terminal in provisioning state, Simulation Mode indicator, mission panel, and BKT cognitive mastery profile"
               width={1024}
               height={499}
               loading="lazy"
-              decoding="async"
-              className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+              className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
             />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#242424] bg-[#0B0B0B] px-3.5 py-2 font-mono-code text-[11px] text-[#A1A1AA]">
@@ -119,14 +118,12 @@ export function ProjectVisual({ slug, title }: ProjectVisualProps) {
       {slug === "cintic" && (
         <div className="flex h-full flex-col justify-between">
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B0B0B]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <ProjectImage
               src="/images/projects/cintic-preview.png"
               alt="CinTic cinema seat-selection interface showing the screen, Gold (₹150) and Silver (₹200) seat categories"
               width={1000}
               height={480}
               loading="lazy"
-              decoding="async"
               className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
             />
           </div>
