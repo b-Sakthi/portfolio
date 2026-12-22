@@ -262,30 +262,30 @@ export function ProjectVisual({ slug, title }: ProjectVisualProps) {
               </span>
             </div>
             <span className="font-mono-code rounded-full border border-[#D4AF37]/45 bg-[#D4AF37]/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#E5C158]">
-              LIVE · 10+ ROUTES
+              FRONTEND COMPLETED
             </span>
           </div>
 
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
             <div className="flex flex-col justify-between rounded-[8px] border border-[#D4AF37]/25 bg-[#2A1E18] p-2.5 sm:col-span-7">
               <div className="flex items-center justify-between font-mono-code text-[10px]">
-                <span className="text-[#E6D7C3]">DANCE STYLES (6)</span>
-                <span className="text-[#D4AF37]">STUDIO</span>
+                <span className="text-[#E6D7C3]">DANCE CLASSES</span>
+                <span className="text-[#D4AF37]">GALLERY</span>
               </div>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {[
-                  "Ballet",
-                  "Hip-Hop",
-                  "Contemporary",
-                  "Salsa",
-                  "Jazz",
-                  "Bharatanatyam",
-                ].map((style) => (
+                  "Homepage",
+                  "About Academy",
+                  "Class Listings",
+                  "Gallery",
+                  "Terms",
+                  "Privacy",
+                ].map((view) => (
                   <span
-                    key={style}
+                    key={view}
                     className="rounded border border-[#D4AF37]/30 bg-[#1F1612] px-2 py-0.5 text-[10px] font-medium text-[#FAF6F0]"
                   >
-                    {style}
+                    {view}
                   </span>
                 ))}
               </div>
@@ -293,24 +293,24 @@ export function ProjectVisual({ slug, title }: ProjectVisualProps) {
 
             <div className="flex flex-col justify-between gap-1.5 rounded-[8px] border border-[#D4AF37]/25 bg-[#FAF6F0] p-2.5 text-[#1F1612] transition-colors duration-300 group-hover:border-[#D4AF37] sm:col-span-5">
               <span className="font-mono-code text-[10px] font-semibold text-[#6E5444]">
-                BOOKING &amp; TIMETABLE
+                FORM INTERFACES
               </span>
               <div className="space-y-1 text-[10px]">
                 <div className="flex items-center justify-between rounded bg-[#E6D7C3]/70 px-2 py-1 font-medium">
-                  <span>Trial Class</span>
-                  <span className="text-[#7A5C12]">Open</span>
+                  <span>Appointment UI</span>
+                  <span className="text-[#7A5C12]">Validated</span>
                 </div>
                 <div className="flex items-center justify-between rounded bg-[#E6D7C3]/50 px-2 py-1 font-medium">
-                  <span>Weekly Grid</span>
-                  <span>Mon–Sun</span>
+                  <span>Contact Form</span>
+                  <span>Client UI</span>
                 </div>
               </div>
             </div>
           </div>
 
           <div className="flex items-center justify-between border-t border-[#D4AF37]/20 pt-2 font-mono-code text-[11px] text-[#E6D7C3]">
-            <span>React · MUI · Bootstrap</span>
-            <span className="text-[#D4AF37]">Frontend SPA · Vercel</span>
+            <span>React.js · MUI · Bootstrap</span>
+            <span className="text-[#D4AF37]">React Router · Responsive</span>
           </div>
         </div>
       )}
