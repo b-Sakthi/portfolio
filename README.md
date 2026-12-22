@@ -18,7 +18,7 @@ Personal software engineering portfolio built with **Next.js App Router**, **Typ
 
 - **Frontend:** Next.js 16 (App Router, static export), React 19, TypeScript, Tailwind CSS v4, Framer Motion, Lucide React
 - **Typography:** Space Grotesk, Inter, JetBrains Mono (`next/font/google`)
-- **Backend & Edge:** Cloudflare Workers, Cloudflare D1, Telegram Bot API notifications
+- **Backend & Edge:** Cloudflare Workers, Cloudflare D1
 - **Hosting & CI/CD:** Cloudflare Pages, GitHub Actions
 
 ## Local Development
