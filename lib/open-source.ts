@@ -6,6 +6,7 @@ export interface OpenSourceStat {
 export interface OpenSourceContribution {
   id: string;
   project: string;
+  repositoryName: string;
   organization: string;
   organizationLabel: "Organization" | "Maintainer";
   prNumber: string;
@@ -28,56 +29,50 @@ export const openSourceStats: OpenSourceStat[] = [
 
 export const openSourceContributions: OpenSourceContribution[] = [
   {
+    id: "gitea-mq-165",
+    project: "Gitea MQ",
+    repositoryName: "Mic92/gitea-mq",
+    organization: "Mic92",
+    organizationLabel: "Maintainer",
+    prNumber: "#165",
+    title: "gitea: keep git gc and maintenance in the foreground",
+    status: "Merged",
+    category: "Backend / Containerization",
+    description:
+      "Prevented automatic git gc and maintenance processes from detaching into background zombie processes when gitea-mq runs as PID 1 in a container, keeping housekeeping within the per-repo lock.",
+    technicalContributions: [
+      "Passed gc.autoDetach=false and maintenance.autoDetach=false to every git command executed by the cache.",
+      "Prevented detached git housekeeping processes from reparenting to PID 1 as zombies in containerized environments.",
+      "Ensured git gc and maintenance remain bounded by the per-repo lock (Closes #162).",
+      "Merged into Mic92/gitea-mq on December 22, 2026.",
+    ],
+    technologies: ["Git", "Gitea", "Containers", "Process Management"],
+    repositoryUrl: "https://github.com/Mic92/gitea-mq",
+    pullRequestUrl: "https://github.com/Mic92/gitea-mq/pull/165",
+  },
+  {
     id: "capi-ipam-432",
-    project: "Kubernetes Cluster API IPAM Provider In-Cluster",
+    project: "Kubernetes Cluster API IPAM Provider",
+    repositoryName: "kubernetes-sigs/cluster-api-ipam-provider-in-cluster",
     organization: "Kubernetes SIGs",
     organizationLabel: "Organization",
     prNumber: "#432",
-    title: "Fix: Declare Metrics Port on Manager Container",
+    title: "fix: declare metrics port on manager container",
     status: "Merged",
     category: "Kubernetes / Cloud Infrastructure",
     description:
-      "Resolved a Kubernetes metrics service configuration issue by declaring the HTTPS metrics port (8443) on the manager container while preserving the existing webhook port (9443).",
+      "Declared the HTTPS metrics port (8443) named https on the manager container so the metrics Service targets it properly, while preserving the existing 9443/webhook-server port.",
     technicalContributions: [
-      "Fixed Kubernetes container port configuration.",
-      "Corrected metrics service named-port targeting.",
-      "Validated rendered manifests using Kustomize.",
-      "Successfully executed Go unit tests.",
-      "Received maintainer approval and merged into the upstream repository.",
+      "Added the 8443/https port declaration to the manager container while preserving 9443/webhook-server.",
+      "Aligned the manager container named port with the metrics Service target.",
+      "Verified rendered manifests using kubectl kustomize config/default.",
+      "Confirmed both container ports, metrics Service targeting, and passing Go tests (go test ./...).",
+      "Merged into kubernetes-sigs/cluster-api-ipam-provider-in-cluster on December 7, 2026 (Closes #431).",
     ],
-    technologies: ["Kubernetes", "Go", "Kustomize", "YAML", "DevOps"],
+    technologies: ["Kubernetes", "Go", "Kustomize", "YAML"],
     repositoryUrl:
       "https://github.com/kubernetes-sigs/cluster-api-ipam-provider-in-cluster",
     pullRequestUrl:
       "https://github.com/kubernetes-sigs/cluster-api-ipam-provider-in-cluster/pull/432",
-  },
-  {
-    id: "gitea-mq-165",
-    project: "Gitea MQ",
-    organization: "Mic92",
-    organizationLabel: "Maintainer",
-    prNumber: "#165",
-    title: "Gitea: Keep Git GC and Maintenance in the Foreground",
-    status: "Merged",
-    category: "Backend / DevOps",
-    description:
-      "Fixed a Git garbage collection and maintenance process issue affecting containerized environments by preventing background detachment and keeping maintenance operations within the repository lock.",
-    technicalContributions: [
-      "Addressed zombie process accumulation in containerized environments.",
-      "Prevented Git garbage collection and maintenance from detaching.",
-      "Improved repository maintenance process management.",
-      "Added Git configuration parameters for automatic detachment prevention.",
-      "Successfully passed all 11 pull request checks.",
-      "Merged into the upstream repository.",
-    ],
-    technologies: [
-      "Git",
-      "Gitea",
-      "Containerization",
-      "Backend Engineering",
-      "DevOps",
-    ],
-    repositoryUrl: "https://github.com/Mic92/gitea-mq",
-    pullRequestUrl: "https://github.com/Mic92/gitea-mq/pull/165",
   },
 ];

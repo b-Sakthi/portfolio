@@ -84,6 +84,10 @@ export function OpenSourceSection({
                       {item.organizationLabel}:{" "}
                       <span className="font-semibold text-[#F5F5F0]">
                         {item.organization}
+                      </span>{" "}
+                      ·{" "}
+                      <span className="break-all text-[#D4D4D8]">
+                        {item.repositoryName}
                       </span>
                     </p>
                     <h3 className="text-project mt-1.5 text-[#F5F5F0]">
