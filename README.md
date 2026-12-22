@@ -1,39 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sakthi Balamurugan — Developer Portfolio
 
-## Getting Started
+Personal software engineering portfolio built with **Next.js App Router**, **TypeScript**, and **Tailwind CSS**, exported as a static site (`output: "export"`) for **Cloudflare Pages** and paired with a **Cloudflare Worker + D1** backend for contact submissions, Telegram alerts, analytics, and an admin inbox.
 
-First, run the development server:
+## Architecture & Routes
+
+- `/` — Home (Hero, Featured Projects, Open Source Contributions, About & Skills overview, Contact CTA)
+- `/about/` — Background, engineering focus, and education
+- `/projects/` — Project gallery (`RetailIQ`, `CinTic`, `LinLearn`, `Smart Water Hydro System`, `Tandora`)
+- `/projects/[slug]/` — Static-generated project case studies and architecture diagrams
+- `/open-source/` — Merged upstream open-source contributions (`Mic92/gitea-mq` `#165`, `kubernetes-sigs/cluster-api-ipam-provider-in-cluster` `#432`)
+- `/skills/` — Categorized technical stack
+- `/experience/` — Education, certifications, and project contribution scope
+- `/contact/` — Contact form integrated with Cloudflare Worker + D1 + Telegram notifications
+- `/resume/` — Printable resume view
+
+## Tech Stack
+
+- **Frontend:** Next.js 16 (App Router, static export), React 19, TypeScript, Tailwind CSS v4, Framer Motion, Lucide React
+- **Typography:** Space Grotesk, Inter, JetBrains Mono (`next/font/google`)
+- **Backend & Edge:** Cloudflare Workers, Cloudflare D1, Telegram Bot API notifications
+- **Hosting & CI/CD:** Cloudflare Pages, GitHub Actions
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verification & Static Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx tsc --noEmit
+npm run lint
+npm test
+npm run build
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`npm run build` outputs the static bundle to `out/`.
 
 ## CI/CD Pipeline (GitHub Actions + Cloudflare)
 
