@@ -2,7 +2,8 @@ export type ProjectSlug =
   | "retailiq"
   | "cintic"
   | "linlearn"
-  | "smart-water-hydro";
+  | "smart-water-hydro"
+  | "tandora";
 
 export interface ArchitectureNode {
   id: string;
@@ -651,6 +652,143 @@ export const projects: ProjectCaseStudy[] = [
       "Packaging Python APIs in Docker for stateless, serverless execution on GCP Cloud Run.",
       "Using real-time cloud database synchronization to simplify live IoT dashboards.",
       "Setting up automated CI/CD workflows to eliminate manual deployment steps.",
+    ],
+  },
+  {
+    slug: "tandora",
+    number: "05",
+    name: "Tandora",
+    tagline: "Dance School & Performing Arts Studio",
+    category: "Frontend Development",
+    role: "Frontend Developer",
+    oneLineDescription:
+      "Developed a responsive dance school and performing arts studio web application using React, Material UI, Bootstrap, and React Router with class discovery, weekly timetables, appointment booking interfaces, member auth pages, and studio galleries.",
+    contributionSummary:
+      "Built the React SPA with custom Material UI theming, client-side routing across 10+ page routes, studio galleries, and responsive booking and contact interfaces.",
+    technologies: [
+      "React.js",
+      "JavaScript",
+      "Material UI (MUI)",
+      "Bootstrap",
+      "HTML5",
+      "CSS3",
+      "React Router",
+      "Git & GitHub",
+      "Vercel",
+    ],
+    github: "https://github.com/b-Sakthi/reactfrontend",
+    live: "https://tandoraa.vercel.app/",
+    githubNote: "Official GitHub repository for the Tandora frontend SPA.",
+    visualTheme: {
+      accentLabel: "Frontend SPA · Live",
+      metricBadges: [
+        "10+ page routes",
+        "6 dance styles",
+        "Responsive design",
+        "Live deployment",
+      ],
+    },
+    overview:
+      "Tandora is a dance school and performing arts studio frontend web application built with React, Material UI, Bootstrap, and React Router. Designed with a warm editorial palette of champagne gold, espresso, ivory, and sand, it brings together dance class discovery across six styles (Ballet, Hip-Hop, Contemporary, Salsa, Jazz, and Bharatanatyam), weekly class timetables, trial and appointment booking interfaces, studio galleries, member login and registration views, FAQs, and contact forms.",
+    whyIChoseThis:
+      "Performing arts studios need digital experiences that balance expressive visual identity with practical scheduling and class discovery across desktop, tablet, and mobile devices.",
+    realWorldProblem:
+      "Prospective students and parents often struggle to compare dance styles, check weekly schedules, and find trial class booking flows on cluttered or non-responsive studio websites.",
+    problemStatement:
+      "Design and build a cohesive multi-route React single-page application that presents six distinct dance styles, weekly timetables, studio galleries, and appointment booking flows with consistent theming across screen sizes.",
+    objectives: [
+      "Deliver responsive desktop, tablet, and mobile layouts using Material UI and Bootstrap.",
+      "Support 10+ client-side page routes via React Router including class discovery, timetable, booking, gallery, auth UI, FAQ, contact, privacy policy, and terms pages.",
+      "Create a custom Material UI theme paired with custom Tandora branding and favicon.",
+      "Deploy a fast, accessible frontend SPA live on Vercel.",
+    ],
+    proposedSolution:
+      "Architected a modular React SPA combining custom Material UI theming with Bootstrap grid utilities and React Router navigation, organizing class discovery, timetable views, trial appointment interfaces, and studio pages into clean, reusable components.",
+    architectureSummary:
+      "Client-side React SPA routed with React Router across 10+ views, styled through a custom Material UI theme and Bootstrap responsive utilities, and deployed statically on Vercel.",
+    architectureNodes: [
+      {
+        id: "browser",
+        label: "React Router SPA",
+        sublabel: "10+ Client Routes",
+        layer: "client",
+      },
+      {
+        id: "theme",
+        label: "Custom MUI Theme",
+        sublabel: "Champagne & Espresso",
+        layer: "client",
+      },
+      {
+        id: "pages",
+        label: "Studio Modules",
+        sublabel: "Classes · Timetable · Booking",
+        layer: "api",
+      },
+      {
+        id: "vercel",
+        label: "Vercel Deployment",
+        sublabel: "tandoraa.vercel.app",
+        layer: "ops",
+      },
+    ],
+    architectureFlows: [
+      {
+        from: "browser",
+        to: "theme",
+        label: "Shared MUI palette & typography",
+      },
+      {
+        from: "theme",
+        to: "pages",
+        label: "6 dance styles & booking UI",
+      },
+      {
+        from: "pages",
+        to: "vercel",
+        label: "Production SPA hosting",
+      },
+    ],
+    contributions: [
+      "Built the React.js single-page application with client-side routing across 10+ studio, booking, legal, and member authentication pages.",
+      "Configured a custom Material UI (MUI) theme alongside Bootstrap responsive layouts for desktop, tablet, and mobile viewports.",
+      "Implemented dance class discovery covering Ballet, Hip-Hop, Contemporary, Salsa, Jazz, and Bharatanatyam, plus weekly timetables and studio galleries.",
+      "Designed trial/class appointment booking interfaces, FAQ, contact form UI, and custom Tandora branding and favicon.",
+    ],
+    importantFeatures: [
+      "10+ client-side page routes via React Router",
+      "Dance class discovery across 6 styles: Ballet, Hip-Hop, Contemporary, Salsa, Jazz, and Bharatanatyam",
+      "Weekly class timetable and trial/class appointment booking interface",
+      "Studio gallery, FAQ section, contact form, privacy policy, and terms pages",
+      "Member login and registration interfaces with custom Material UI theme and branding",
+    ],
+    developmentWorkflow: [
+      "Planned multi-page studio navigation and reusable React component hierarchy.",
+      "Implemented custom Material UI theme tokens and Bootstrap responsive breakpoints.",
+      "Verified client-side routing, responsive layouts, and deployed to Vercel via GitHub.",
+    ],
+    technicalChallenges: [
+      "Combining Material UI and Bootstrap utilities cleanly without conflicting spacing or button styles.",
+      "Keeping 10+ studio routes intuitive to navigate across both desktop headers and mobile viewports.",
+    ],
+    howISolvedChallenges: [
+      "Centralized visual tokens in a custom Material UI theme and scoped Bootstrap utilities to grid structure and layout spacing.",
+      "Structured consistent React Router navigation with clear entry points for class discovery, weekly timetables, and trial bookings.",
+    ],
+    screenshotNote:
+      "Editorial preview representing the Tandora studio interface with champagne gold, espresso, ivory, and sand color palette, dance style discovery, and live deployment status.",
+    resultsAndLimitations: {
+      implemented: [
+        "Live frontend SPA deployed at tandoraa.vercel.app featuring 10+ routes, 6 dance styles, responsive layouts, custom Material UI theme, and branding.",
+      ],
+      limitations: [
+        "Implemented as a frontend single-page application; member authentication, booking, and contact forms represent client-side UI flows without a dedicated backend server.",
+      ],
+    },
+    whatILearned: [
+      "Coordinating Material UI custom theming with Bootstrap responsive grids in a multi-route React SPA.",
+      "Structuring client-side routing and reusable UI modules for content-rich performing arts websites.",
+      "Balancing expressive brand color systems (champagne gold, espresso, ivory, sand) with accessible contrast.",
     ],
   },
 ];

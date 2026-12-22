@@ -230,6 +230,90 @@ export function ProjectVisual({ slug, title }: ProjectVisualProps) {
           </div>
         </div>
       )}
+
+      {slug === "tandora" && (
+        <div className="flex h-full flex-col justify-between gap-2.5 bg-[#1F1612] p-3.5 sm:p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <svg
+                viewBox="0 0 28 28"
+                className="h-6 w-6 shrink-0"
+                aria-hidden="true"
+              >
+                <rect
+                  width="28"
+                  height="28"
+                  rx="7"
+                  fill="#2A1E18"
+                  stroke="#D4AF37"
+                  strokeWidth="1.5"
+                />
+                <path
+                  d="M8 9.5H20M14 9.5V20M10.5 19.5C12 17.5 16 17.5 17.5 19.5"
+                  stroke="#D4AF37"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fill="none"
+                />
+              </svg>
+              <span className="font-display text-sm font-bold tracking-wide text-[#FAF6F0]">
+                TANDORA
+              </span>
+            </div>
+            <span className="font-mono-code rounded-full border border-[#D4AF37]/45 bg-[#D4AF37]/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#E5C158]">
+              LIVE · 10+ ROUTES
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
+            <div className="flex flex-col justify-between rounded-[8px] border border-[#D4AF37]/25 bg-[#2A1E18] p-2.5 sm:col-span-7">
+              <div className="flex items-center justify-between font-mono-code text-[10px]">
+                <span className="text-[#E6D7C3]">DANCE STYLES (6)</span>
+                <span className="text-[#D4AF37]">STUDIO</span>
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {[
+                  "Ballet",
+                  "Hip-Hop",
+                  "Contemporary",
+                  "Salsa",
+                  "Jazz",
+                  "Bharatanatyam",
+                ].map((style) => (
+                  <span
+                    key={style}
+                    className="rounded border border-[#D4AF37]/30 bg-[#1F1612] px-2 py-0.5 text-[10px] font-medium text-[#FAF6F0]"
+                  >
+                    {style}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between gap-1.5 rounded-[8px] border border-[#D4AF37]/25 bg-[#FAF6F0] p-2.5 text-[#1F1612] transition-colors duration-300 group-hover:border-[#D4AF37] sm:col-span-5">
+              <span className="font-mono-code text-[10px] font-semibold text-[#6E5444]">
+                BOOKING &amp; TIMETABLE
+              </span>
+              <div className="space-y-1 text-[10px]">
+                <div className="flex items-center justify-between rounded bg-[#E6D7C3]/70 px-2 py-1 font-medium">
+                  <span>Trial Class</span>
+                  <span className="text-[#7A5C12]">Open</span>
+                </div>
+                <div className="flex items-center justify-between rounded bg-[#E6D7C3]/50 px-2 py-1 font-medium">
+                  <span>Weekly Grid</span>
+                  <span>Mon–Sun</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between border-t border-[#D4AF37]/20 pt-2 font-mono-code text-[11px] text-[#E6D7C3]">
+            <span>React · MUI · Bootstrap</span>
+            <span className="text-[#D4AF37]">Frontend SPA · Vercel</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

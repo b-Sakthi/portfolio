@@ -3,12 +3,19 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/HeroSection";
 import { Navbar } from "@/components/Navbar";
+import { OpenSourceSection } from "@/components/OpenSourceSection";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { projects } from "@/lib/projects";
 import { siteConfig, skillGroups } from "@/lib/site-config";
 
 export default function HomePage() {
-  const featuredPreviews = projects.slice(0, 2);
+  const featuredPreviews = projects.filter(
+    (project) =>
+      project.slug === "retailiq" ||
+      project.slug === "cintic" ||
+      project.slug === "linlearn" ||
+      project.slug === "tandora"
+  );
 
   return (
     <>
@@ -56,7 +63,9 @@ export default function HomePage() {
                       )}
                     </div>
 
-                    {(project.slug === "cintic" || project.slug === "linlearn") &&
+                    {(project.slug === "cintic" ||
+                      project.slug === "linlearn" ||
+                      project.slug === "tandora") &&
                     project.live ? (
                       <a
                         href={project.live}
@@ -124,6 +133,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <OpenSourceSection headingLevel="h2" />
 
         {/* Compact About Preview + Technical Expertise Overview */}
         <section className="section-spacing border-b border-[#242424]">
