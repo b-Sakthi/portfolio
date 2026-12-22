@@ -1,4 +1,4 @@
-# Sakthi Balamurugan — Developer Portfolio
+# Sakthi B — Developer Portfolio
 
 Personal software engineering portfolio built with **Next.js App Router**, **TypeScript**, and **Tailwind CSS**, exported as a static site (`output: "export"`) for **Cloudflare Pages** and paired with a **Cloudflare Worker + D1** backend for contact submissions, Telegram alerts, analytics, and an admin inbox.
 
