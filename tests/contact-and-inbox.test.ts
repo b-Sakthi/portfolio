@@ -372,6 +372,26 @@ test("3, 4, 5, 6. Invalid JSON, wrong Content-Type, oversized payload, invalid e
   assert.equal(honeypot.status, 400);
 });
 
+test("Rejects numeric-only or digit-containing names with 400", async () => {
+  const env = makeBaseEnv();
+
+  for (const invalidName of ["2345", "Sakthi123"]) {
+    const res = await handleRequest(
+      new Request("https://worker.example/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: invalidName,
+          email: "valid@example.com",
+          message: "Valid length message here.",
+        }),
+      }),
+      env
+    );
+    assert.equal(res.status, 400);
+  }
+});
+
 test("8, 9, 10, 11, 12, 13, 19. Admin auth, brute-force protection, and unauthorized access", async () => {
   const env = makeBaseEnv({ ADMIN_AUTH_LIMITER: createLimiter(2) });
 

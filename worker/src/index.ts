@@ -699,6 +699,13 @@ export async function handleRequest(
         cors
       );
     }
+    if (/\d/.test(name) || !/\p{L}/u.test(name)) {
+      return jsonResponse(
+        { ok: false, error: "Please enter a valid name without numbers." },
+        400,
+        cors
+      );
+    }
     if (!EMAIL_REGEX.test(email) || email.length > 254) {
       return jsonResponse(
         { ok: false, error: "Please provide a valid email address." },

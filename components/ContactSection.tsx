@@ -45,8 +45,11 @@ export function ContactSection() {
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
-    if (!name.trim() || name.trim().length < 2) {
+    const trimmedName = name.trim();
+    if (!trimmedName || trimmedName.length < 2) {
       next.name = "Please enter your name (at least 2 characters).";
+    } else if (/\d/.test(trimmedName) || !/\p{L}/u.test(trimmedName)) {
+      next.name = "Please enter a valid name without numbers.";
     }
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       next.email = "Please enter a valid email address.";
