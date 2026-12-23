@@ -59,8 +59,143 @@ export interface ProjectCaseStudy {
 
 export const projects: ProjectCaseStudy[] = [
   {
-    slug: "linlearn",
+    slug: "tandora",
     number: "01",
+    name: "Tandora",
+    tagline: "Dance School Website",
+    category: "Frontend Development",
+    role: "Frontend Completed",
+    oneLineDescription:
+      "Tandora is a responsive dance school website developed using React.js. It provides an interactive and visually appealing experience for exploring dance classes, viewing the gallery, learning about the academy, and accessing appointment and contact forms.",
+    contributionSummary:
+      "Designed and built the responsive React.js web application with client-side navigation, interactive gallery, class listings, and validated appointment and contact form interfaces.",
+    technologies: [
+      "React.js",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Bootstrap",
+      "Material UI",
+      "React Router",
+    ],
+    github: "https://github.com/b-Sakthi/reactfrontend",
+    live: "https://tandoraa.vercel.app/",
+    githubNote: "Official GitHub repository for Tandora – Dance School Website.",
+    visualTheme: {
+      accentLabel: "Frontend Completed · Live",
+      metricBadges: [
+        "Responsive Web App",
+        "Client-Side Routing",
+        "Form Validation",
+      ],
+    },
+    overview:
+      "Tandora – Dance School Website is a responsive frontend web application developed with React.js, JavaScript, HTML5, CSS3, Bootstrap, Material UI, and React Router. It gives prospective students and visitors an interactive experience to explore dance class listings, browse the studio gallery, learn about the academy, and interact with validated appointment and contact form interfaces.",
+    whyIChoseThis:
+      "Performing arts academies need responsive, visually expressive websites where visitors can browse dance classes, explore the studio gallery, and access academy information smoothly on mobile, tablet, and desktop devices.",
+    realWorldProblem:
+      "Dance studio visitors often encounter cluttered or non-responsive websites that make it difficult to browse class listings, view studio photography, or navigate academy policies on mobile screens.",
+    problemStatement:
+      "Build a cohesive, responsive React.js frontend web application featuring client-side navigation across homepage, academy overview, class listings, interactive gallery, appointment and contact form interfaces, and legal pages.",
+    objectives: [
+      "Deliver a responsive homepage and consistent layouts across mobile, tablet, and desktop viewports.",
+      "Implement smooth client-side navigation with React Router across academy, class, gallery, appointment, contact, terms, and privacy pages.",
+      "Build clean appointment and contact form interfaces with client-side form validation.",
+      "Combine Bootstrap and Material UI styling with custom CSS3 for an approachable visual experience.",
+    ],
+    proposedSolution:
+      "Structured a modular React.js frontend application using React Router for client-side navigation, Material UI and Bootstrap for responsive UI components, and client-side form validation across the appointment and contact interfaces.",
+    architectureSummary:
+      "Strictly frontend React.js single-page application using React Router for client-side navigation, Material UI and Bootstrap for responsive layout and components, and static hosting for live preview.",
+    architectureNodes: [
+      {
+        id: "browser",
+        label: "React Router",
+        sublabel: "Client-Side Navigation",
+        layer: "client",
+      },
+      {
+        id: "theme",
+        label: "UI & Styling",
+        sublabel: "Material UI · Bootstrap · CSS3",
+        layer: "client",
+      },
+      {
+        id: "pages",
+        label: "Studio Views",
+        sublabel: "Classes · Gallery · Forms",
+        layer: "client",
+      },
+      {
+        id: "hosting",
+        label: "Live Preview",
+        sublabel: "tandoraa.vercel.app",
+        layer: "ops",
+      },
+    ],
+    architectureFlows: [
+      {
+        from: "browser",
+        to: "theme",
+        label: "Responsive component styling",
+      },
+      {
+        from: "theme",
+        to: "pages",
+        label: "Class listings, gallery & form UI",
+      },
+      {
+        from: "pages",
+        to: "hosting",
+        label: "Static frontend deployment",
+      },
+    ],
+    contributions: [
+      "Built the responsive homepage, about academy page, and dance class listings using React.js, HTML5, CSS3, Bootstrap, and Material UI.",
+      "Implemented client-side navigation with React Router across all studio views, including terms and conditions and privacy policy pages.",
+      "Created the interactive gallery and responsive layouts tested across mobile, tablet, and desktop screen sizes.",
+      "Designed the appointment form interface and contact form interface with client-side form validation.",
+    ],
+    importantFeatures: [
+      "Responsive homepage and about the dance academy section",
+      "Dance class listings and interactive gallery",
+      "Appointment form interface and contact form interface with form validation",
+      "Client-side navigation via React Router",
+      "Mobile, tablet, and desktop responsiveness",
+      "Terms and conditions and privacy policy pages",
+    ],
+    developmentWorkflow: [
+      "Designed reusable React.js page components and responsive Bootstrap/Material UI grids.",
+      "Configured React Router for client-side navigation across all studio, form, and policy routes.",
+      "Added client-side form validation and verified responsive behavior across mobile, tablet, and desktop viewports.",
+    ],
+    technicalChallenges: [
+      "Harmonizing Bootstrap grid utilities and Material UI components without conflicting spacing or typography.",
+      "Keeping the interactive gallery, class listings, and form interfaces clean and readable on small mobile screens.",
+    ],
+    howISolvedChallenges: [
+      "Scoped custom CSS3 rules alongside Material UI component styling and Bootstrap layout classes.",
+      "Applied responsive breakpoints and clear form validation states across appointment and contact interfaces.",
+    ],
+    screenshotNote:
+      "Editorial preview representing the Tandora – Dance School Website frontend interface, highlighting class listings, interactive gallery, and validated appointment/contact form UI.",
+    resultsAndLimitations: {
+      implemented: [
+        "Responsive React.js frontend web application deployed live at tandoraa.vercel.app with client-side navigation, class listings, interactive gallery, and validated appointment and contact form interfaces.",
+      ],
+      limitations: [
+        "Frontend-only application: appointment and contact forms provide client-side UI and validation only without persistent storage or live confirmation.",
+      ],
+    },
+    whatILearned: [
+      "Structuring multi-route React.js frontend applications with React Router.",
+      "Combining Material UI, Bootstrap, and custom CSS3 for responsive mobile, tablet, and desktop interfaces.",
+      "Implementing clean client-side form validation for appointment and contact form interfaces.",
+    ],
+  },
+  {
+    slug: "linlearn",
+    number: "02",
     name: "LinLearn",
     tagline: "Browser-Native Linux & DevOps Training",
     category: "Systems · WebAssembly · EdTech",
@@ -209,8 +344,150 @@ export const projects: ProjectCaseStudy[] = [
     ],
   },
   {
+    slug: "cintic",
+    number: "03",
+    name: "CinTic",
+    tagline: "Intelligent Cinema Ticket Booking System",
+    category: "Full Stack · Concurrency · Algorithms",
+    oneLineDescription:
+      "Cinema ticket booking platform solving seat-stranding and double-booking race conditions with Vision IQ geometric recommendations, dynamic pricing, and atomic MongoDB reservations.",
+    contributionSummary:
+      "Full-stack implementation: Node.js/MongoDB backend, Vision IQ seat-scoring & anti-stranding engine, atomic reservations, JWT RBAC, and revenue analytics.",
+    technologies: ["Node.js", "MongoDB", "JWT", "HTML", "CSS", "JavaScript"],
+    live: "https://cintic.vercel.app/",
+    github: "https://github.com/b-Sakthi/sead",
+    githubNote: "Official GitHub repository for CinTic.",
+    visualTheme: {
+      accentLabel: "Vision IQ + Atomic Booking",
+      metricBadges: ["Geometric Scoring", "Anti-Stranding", "Atomic MongoDB"],
+    },
+    overview:
+      "CinTic is a full-stack movie ticket booking platform built with Node.js, MongoDB, JWT authentication, and a responsive HTML/CSS/JavaScript frontend. Its centerpiece is the Vision IQ seat recommendation engine, paired with dynamic pricing, atomic seat reservations, and a role-based admin dashboard with revenue analytics.",
+    whyIChoseThis:
+      "I chose CinTic to tackle two classic engineering problems in ticketing systems: algorithmic seat selection that avoids awkward single-seat gaps, and race-condition-free concurrency when multiple users book the same seats simultaneously.",
+    realWorldProblem:
+      "Standard cinema booking interfaces leave users manually scanning seat maps and often create orphaned single seats that cannot be sold to pairs or groups, while concurrent checkouts risk double-booking.",
+    problemStatement:
+      "Design a ticket booking platform that recommends optimal seats for individuals and groups, prevents seat stranding, adjusts pricing dynamically, enforces role-based access, and guarantees atomic seat reservations under concurrent requests.",
+    objectives: [
+      "Build Vision IQ, a seat recommendation engine using geometric scoring and group optimization.",
+      "Incorporate anti-seat-stranding heuristics to minimize unbookable single-seat gaps.",
+      "Support dynamic pricing across shows/seats.",
+      "Guarantee conflict-free concurrent seat reservations using MongoDB atomic operations.",
+      "Secure user and admin flows with JWT authentication and role-based access control.",
+      "Provide an admin dashboard with revenue analytics.",
+    ],
+    proposedSolution:
+      "A Node.js backend backed by MongoDB atomic update operations for reservation integrity, paired with the Vision IQ scoring algorithm and a role-based admin analytics interface.",
+    architectureSummary:
+      "The HTML/CSS/JavaScript client communicates with Node.js REST endpoints authenticated via JWT. Seat selection queries invoke the Vision IQ engine (geometric scoring, group optimization, anti-seat-stranding heuristics) and dynamic pricing logic, while final bookings execute MongoDB atomic operations to lock seats safely. Admin users access role-gated revenue analytics.",
+    architectureNodes: [
+      {
+        id: "client",
+        label: "Booking & Admin UI",
+        sublabel: "HTML, CSS, JavaScript Client",
+        layer: "client",
+      },
+      {
+        id: "api",
+        label: "Node.js API + JWT",
+        sublabel: "Auth & Role-Based Access Control",
+        layer: "api",
+      },
+      {
+        id: "visioniq",
+        label: "Vision IQ Engine",
+        sublabel: "Geometric Scoring & Anti-Stranding",
+        layer: "intelligence",
+      },
+      {
+        id: "pricing",
+        label: "Pricing & Analytics",
+        sublabel: "Dynamic Pricing & Revenue Aggregation",
+        layer: "intelligence",
+      },
+      {
+        id: "db",
+        label: "MongoDB",
+        sublabel: "Atomic Seat Reservation Operations",
+        layer: "data",
+      },
+    ],
+    architectureFlows: [
+      {
+        from: "Booking & Admin UI",
+        to: "Node.js API + JWT",
+        label: "Authenticated booking & admin requests",
+      },
+      {
+        from: "Node.js API + JWT",
+        to: "Vision IQ Engine",
+        label: "Group size & auditorium layout",
+      },
+      {
+        from: "Node.js API + JWT",
+        to: "MongoDB",
+        label: "Atomic seat lock & reservation write",
+      },
+      {
+        from: "Pricing & Analytics",
+        to: "Booking & Admin UI",
+        label: "Dynamic fares & revenue metrics",
+      },
+    ],
+    contributions: [
+      "Built the end-to-end movie ticket booking platform in Node.js, MongoDB, HTML, CSS, and JavaScript.",
+      "Designed and implemented the Vision IQ seat recommendation engine with geometric scoring, group optimization, and anti-seat-stranding heuristics.",
+      "Implemented dynamic pricing logic and a role-based admin dashboard with revenue analytics.",
+      "Secured user and admin routes using JWT authentication.",
+      "Implemented MongoDB atomic operations to prevent race conditions during concurrent seat reservations.",
+    ],
+    importantFeatures: [
+      "Vision IQ seat recommendation engine",
+      "Geometric scoring for optimal viewing positions",
+      "Group optimization for multi-seat bookings",
+      "Anti-seat-stranding heuristics",
+      "Dynamic pricing",
+      "JWT authentication and role-based admin dashboard",
+      "Revenue analytics",
+      "MongoDB atomic operations for concurrent seat reservations",
+    ],
+    developmentWorkflow: [
+      "Iterative backend endpoint development in Node.js with MongoDB schema modeling.",
+      "Algorithmic tuning of Vision IQ scoring weights and anti-stranding rules.",
+      "Role-based access verification for customer and admin workflows.",
+    ],
+    technicalChallenges: [
+      "Preventing double-bookings when multiple users attempt to reserve the same seat at the exact same moment.",
+      "Balancing optimal viewing geometry against the risk of leaving isolated single seats in a row.",
+      "Ensuring administrative revenue analytics remain strictly isolated from standard user sessions.",
+    ],
+    howISolvedChallenges: [
+      "Used MongoDB atomic operations so seat availability checks and reservation updates execute as a single indivisible operation.",
+      "Combined geometric scoring with group optimization and anti-seat-stranding heuristics inside Vision IQ to penalize layouts that orphan single seats.",
+      "Enforced JWT authentication with role-based authorization checks guarding the admin dashboard and revenue analytics endpoints.",
+    ],
+    screenshotNote:
+      "Interactive seat-map recommendation and system architecture diagram shown above. Illustrates the dynamic pricing engine, JWT role-based access control, and atomic MongoDB reservation flow.",
+    resultsAndLimitations: {
+      implemented: [
+        "Full-stack cinema booking flow deployed on Vercel with JWT role-based auth, atomic MongoDB seat reservations, and Vision IQ seat recommendations.",
+        "Dynamic pricing and admin revenue analytics separated behind admin-only routes.",
+      ],
+      limitations: [
+        "Architected as a full-stack portfolio system; uses atomic reservation locks rather than an external commercial payment gateway or theater POS integration.",
+        "Single-region database deployment; multi-region active-active replication is outside the project scope.",
+      ],
+    },
+    whatILearned: [
+      "How database-level atomic operations eliminate race conditions without heavy application-level locking.",
+      "Designing practical heuristics (geometric scoring + anti-stranding) that improve both user experience and seat inventory utilization.",
+      "Implementing clean role-based access boundaries with JWT.",
+    ],
+  },
+  {
     slug: "retailiq",
-    number: "02",
+    number: "04",
     name: "RetailIQ",
     tagline: "Smart Retail Video Analytics",
     category: "Computer Vision · Full Stack · MLOps",
@@ -377,150 +654,8 @@ export const projects: ProjectCaseStudy[] = [
     ],
   },
   {
-    slug: "cintic",
-    number: "03",
-    name: "CinTic",
-    tagline: "Intelligent Cinema Ticket Booking System",
-    category: "Full Stack · Concurrency · Algorithms",
-    oneLineDescription:
-      "Cinema ticket booking platform solving seat-stranding and double-booking race conditions with Vision IQ geometric recommendations, dynamic pricing, and atomic MongoDB reservations.",
-    contributionSummary:
-      "Full-stack implementation: Node.js/MongoDB backend, Vision IQ seat-scoring & anti-stranding engine, atomic reservations, JWT RBAC, and revenue analytics.",
-    technologies: ["Node.js", "MongoDB", "JWT", "HTML", "CSS", "JavaScript"],
-    live: "https://cintic.vercel.app/",
-    github: "https://github.com/b-Sakthi/sead",
-    githubNote: "Official GitHub repository for CinTic.",
-    visualTheme: {
-      accentLabel: "Vision IQ + Atomic Booking",
-      metricBadges: ["Geometric Scoring", "Anti-Stranding", "Atomic MongoDB"],
-    },
-    overview:
-      "CinTic is a full-stack movie ticket booking platform built with Node.js, MongoDB, JWT authentication, and a responsive HTML/CSS/JavaScript frontend. Its centerpiece is the Vision IQ seat recommendation engine, paired with dynamic pricing, atomic seat reservations, and a role-based admin dashboard with revenue analytics.",
-    whyIChoseThis:
-      "I chose CinTic to tackle two classic engineering problems in ticketing systems: algorithmic seat selection that avoids awkward single-seat gaps, and race-condition-free concurrency when multiple users book the same seats simultaneously.",
-    realWorldProblem:
-      "Standard cinema booking interfaces leave users manually scanning seat maps and often create orphaned single seats that cannot be sold to pairs or groups, while concurrent checkouts risk double-booking.",
-    problemStatement:
-      "Design a ticket booking platform that recommends optimal seats for individuals and groups, prevents seat stranding, adjusts pricing dynamically, enforces role-based access, and guarantees atomic seat reservations under concurrent requests.",
-    objectives: [
-      "Build Vision IQ, a seat recommendation engine using geometric scoring and group optimization.",
-      "Incorporate anti-seat-stranding heuristics to minimize unbookable single-seat gaps.",
-      "Support dynamic pricing across shows/seats.",
-      "Guarantee conflict-free concurrent seat reservations using MongoDB atomic operations.",
-      "Secure user and admin flows with JWT authentication and role-based access control.",
-      "Provide an admin dashboard with revenue analytics.",
-    ],
-    proposedSolution:
-      "A Node.js backend backed by MongoDB atomic update operations for reservation integrity, paired with the Vision IQ scoring algorithm and a role-based admin analytics interface.",
-    architectureSummary:
-      "The HTML/CSS/JavaScript client communicates with Node.js REST endpoints authenticated via JWT. Seat selection queries invoke the Vision IQ engine (geometric scoring, group optimization, anti-seat-stranding heuristics) and dynamic pricing logic, while final bookings execute MongoDB atomic operations to lock seats safely. Admin users access role-gated revenue analytics.",
-    architectureNodes: [
-      {
-        id: "client",
-        label: "Booking & Admin UI",
-        sublabel: "HTML, CSS, JavaScript Client",
-        layer: "client",
-      },
-      {
-        id: "api",
-        label: "Node.js API + JWT",
-        sublabel: "Auth & Role-Based Access Control",
-        layer: "api",
-      },
-      {
-        id: "visioniq",
-        label: "Vision IQ Engine",
-        sublabel: "Geometric Scoring & Anti-Stranding",
-        layer: "intelligence",
-      },
-      {
-        id: "pricing",
-        label: "Pricing & Analytics",
-        sublabel: "Dynamic Pricing & Revenue Aggregation",
-        layer: "intelligence",
-      },
-      {
-        id: "db",
-        label: "MongoDB",
-        sublabel: "Atomic Seat Reservation Operations",
-        layer: "data",
-      },
-    ],
-    architectureFlows: [
-      {
-        from: "Booking & Admin UI",
-        to: "Node.js API + JWT",
-        label: "Authenticated booking & admin requests",
-      },
-      {
-        from: "Node.js API + JWT",
-        to: "Vision IQ Engine",
-        label: "Group size & auditorium layout",
-      },
-      {
-        from: "Node.js API + JWT",
-        to: "MongoDB",
-        label: "Atomic seat lock & reservation write",
-      },
-      {
-        from: "Pricing & Analytics",
-        to: "Booking & Admin UI",
-        label: "Dynamic fares & revenue metrics",
-      },
-    ],
-    contributions: [
-      "Built the end-to-end movie ticket booking platform in Node.js, MongoDB, HTML, CSS, and JavaScript.",
-      "Designed and implemented the Vision IQ seat recommendation engine with geometric scoring, group optimization, and anti-seat-stranding heuristics.",
-      "Implemented dynamic pricing logic and a role-based admin dashboard with revenue analytics.",
-      "Secured user and admin routes using JWT authentication.",
-      "Implemented MongoDB atomic operations to prevent race conditions during concurrent seat reservations.",
-    ],
-    importantFeatures: [
-      "Vision IQ seat recommendation engine",
-      "Geometric scoring for optimal viewing positions",
-      "Group optimization for multi-seat bookings",
-      "Anti-seat-stranding heuristics",
-      "Dynamic pricing",
-      "JWT authentication and role-based admin dashboard",
-      "Revenue analytics",
-      "MongoDB atomic operations for concurrent seat reservations",
-    ],
-    developmentWorkflow: [
-      "Iterative backend endpoint development in Node.js with MongoDB schema modeling.",
-      "Algorithmic tuning of Vision IQ scoring weights and anti-stranding rules.",
-      "Role-based access verification for customer and admin workflows.",
-    ],
-    technicalChallenges: [
-      "Preventing double-bookings when multiple users attempt to reserve the same seat at the exact same moment.",
-      "Balancing optimal viewing geometry against the risk of leaving isolated single seats in a row.",
-      "Ensuring administrative revenue analytics remain strictly isolated from standard user sessions.",
-    ],
-    howISolvedChallenges: [
-      "Used MongoDB atomic operations so seat availability checks and reservation updates execute as a single indivisible operation.",
-      "Combined geometric scoring with group optimization and anti-seat-stranding heuristics inside Vision IQ to penalize layouts that orphan single seats.",
-      "Enforced JWT authentication with role-based authorization checks guarding the admin dashboard and revenue analytics endpoints.",
-    ],
-    screenshotNote:
-      "Interactive seat-map recommendation and system architecture diagram shown above. Illustrates the dynamic pricing engine, JWT role-based access control, and atomic MongoDB reservation flow.",
-    resultsAndLimitations: {
-      implemented: [
-        "Full-stack cinema booking flow deployed on Vercel with JWT role-based auth, atomic MongoDB seat reservations, and Vision IQ seat recommendations.",
-        "Dynamic pricing and admin revenue analytics separated behind admin-only routes.",
-      ],
-      limitations: [
-        "Architected as a full-stack portfolio system; uses atomic reservation locks rather than an external commercial payment gateway or theater POS integration.",
-        "Single-region database deployment; multi-region active-active replication is outside the project scope.",
-      ],
-    },
-    whatILearned: [
-      "How database-level atomic operations eliminate race conditions without heavy application-level locking.",
-      "Designing practical heuristics (geometric scoring + anti-stranding) that improve both user experience and seat inventory utilization.",
-      "Implementing clean role-based access boundaries with JWT.",
-    ],
-  },
-  {
     slug: "smart-water-hydro",
-    number: "04",
+    number: "05",
     name: "Smart Water Hydro System",
     tagline: "IoT Full-Stack Dashboard",
     category: "Cloud · IoT · Real-Time Systems",
@@ -652,141 +787,6 @@ export const projects: ProjectCaseStudy[] = [
       "Packaging Python APIs in Docker for stateless, serverless execution on GCP Cloud Run.",
       "Using real-time cloud database synchronization to simplify live IoT dashboards.",
       "Setting up automated CI/CD workflows to eliminate manual deployment steps.",
-    ],
-  },
-  {
-    slug: "tandora",
-    number: "05",
-    name: "Tandora",
-    tagline: "Dance School Website",
-    category: "Frontend Development",
-    role: "Frontend Completed",
-    oneLineDescription:
-      "Tandora is a responsive dance school website developed using React.js. It provides an interactive and visually appealing experience for exploring dance classes, viewing the gallery, learning about the academy, and accessing appointment and contact forms.",
-    contributionSummary:
-      "Designed and built the responsive React.js web application with client-side navigation, interactive gallery, class listings, and validated appointment and contact form interfaces.",
-    technologies: [
-      "React.js",
-      "JavaScript",
-      "HTML5",
-      "CSS3",
-      "Bootstrap",
-      "Material UI",
-      "React Router",
-    ],
-    github: "https://github.com/b-Sakthi/reactfrontend",
-    live: "https://tandoraa.vercel.app/",
-    githubNote: "Official GitHub repository for Tandora – Dance School Website.",
-    visualTheme: {
-      accentLabel: "Frontend Completed · Live",
-      metricBadges: [
-        "Responsive Web App",
-        "Client-Side Routing",
-        "Form Validation",
-      ],
-    },
-    overview:
-      "Tandora – Dance School Website is a responsive frontend web application developed with React.js, JavaScript, HTML5, CSS3, Bootstrap, Material UI, and React Router. It gives prospective students and visitors an interactive experience to explore dance class listings, browse the studio gallery, learn about the academy, and interact with validated appointment and contact form interfaces.",
-    whyIChoseThis:
-      "Performing arts academies need responsive, visually expressive websites where visitors can browse dance classes, explore the studio gallery, and access academy information smoothly on mobile, tablet, and desktop devices.",
-    realWorldProblem:
-      "Dance studio visitors often encounter cluttered or non-responsive websites that make it difficult to browse class listings, view studio photography, or navigate academy policies on mobile screens.",
-    problemStatement:
-      "Build a cohesive, responsive React.js frontend web application featuring client-side navigation across homepage, academy overview, class listings, interactive gallery, appointment and contact form interfaces, and legal pages.",
-    objectives: [
-      "Deliver a responsive homepage and consistent layouts across mobile, tablet, and desktop viewports.",
-      "Implement smooth client-side navigation with React Router across academy, class, gallery, appointment, contact, terms, and privacy pages.",
-      "Build clean appointment and contact form interfaces with client-side form validation.",
-      "Combine Bootstrap and Material UI styling with custom CSS3 for an approachable visual experience.",
-    ],
-    proposedSolution:
-      "Structured a modular React.js frontend application using React Router for client-side navigation, Material UI and Bootstrap for responsive UI components, and client-side form validation across the appointment and contact interfaces.",
-    architectureSummary:
-      "Strictly frontend React.js single-page application using React Router for client-side navigation, Material UI and Bootstrap for responsive layout and components, and static hosting for live preview.",
-    architectureNodes: [
-      {
-        id: "browser",
-        label: "React Router",
-        sublabel: "Client-Side Navigation",
-        layer: "client",
-      },
-      {
-        id: "theme",
-        label: "UI & Styling",
-        sublabel: "Material UI · Bootstrap · CSS3",
-        layer: "client",
-      },
-      {
-        id: "pages",
-        label: "Studio Views",
-        sublabel: "Classes · Gallery · Forms",
-        layer: "client",
-      },
-      {
-        id: "hosting",
-        label: "Live Preview",
-        sublabel: "tandoraa.vercel.app",
-        layer: "ops",
-      },
-    ],
-    architectureFlows: [
-      {
-        from: "browser",
-        to: "theme",
-        label: "Responsive component styling",
-      },
-      {
-        from: "theme",
-        to: "pages",
-        label: "Class listings, gallery & form UI",
-      },
-      {
-        from: "pages",
-        to: "hosting",
-        label: "Static frontend deployment",
-      },
-    ],
-    contributions: [
-      "Built the responsive homepage, about academy page, and dance class listings using React.js, HTML5, CSS3, Bootstrap, and Material UI.",
-      "Implemented client-side navigation with React Router across all studio views, including terms and conditions and privacy policy pages.",
-      "Created the interactive gallery and responsive layouts tested across mobile, tablet, and desktop screen sizes.",
-      "Designed the appointment form interface and contact form interface with client-side form validation.",
-    ],
-    importantFeatures: [
-      "Responsive homepage and about the dance academy section",
-      "Dance class listings and interactive gallery",
-      "Appointment form interface and contact form interface with form validation",
-      "Client-side navigation via React Router",
-      "Mobile, tablet, and desktop responsiveness",
-      "Terms and conditions and privacy policy pages",
-    ],
-    developmentWorkflow: [
-      "Designed reusable React.js page components and responsive Bootstrap/Material UI grids.",
-      "Configured React Router for client-side navigation across all studio, form, and policy routes.",
-      "Added client-side form validation and verified responsive behavior across mobile, tablet, and desktop viewports.",
-    ],
-    technicalChallenges: [
-      "Harmonizing Bootstrap grid utilities and Material UI components without conflicting spacing or typography.",
-      "Keeping the interactive gallery, class listings, and form interfaces clean and readable on small mobile screens.",
-    ],
-    howISolvedChallenges: [
-      "Scoped custom CSS3 rules alongside Material UI component styling and Bootstrap layout classes.",
-      "Applied responsive breakpoints and clear form validation states across appointment and contact interfaces.",
-    ],
-    screenshotNote:
-      "Editorial preview representing the Tandora – Dance School Website frontend interface, highlighting class listings, interactive gallery, and validated appointment/contact form UI.",
-    resultsAndLimitations: {
-      implemented: [
-        "Responsive React.js frontend web application deployed live at tandoraa.vercel.app with client-side navigation, class listings, interactive gallery, and validated appointment and contact form interfaces.",
-      ],
-      limitations: [
-        "Frontend-only application: appointment and contact forms provide client-side UI and validation only without persistent storage or live confirmation.",
-      ],
-    },
-    whatILearned: [
-      "Structuring multi-route React.js frontend applications with React Router.",
-      "Combining Material UI, Bootstrap, and custom CSS3 for responsive mobile, tablet, and desktop interfaces.",
-      "Implementing clean client-side form validation for appointment and contact form interfaces.",
     ],
   },
 ];
