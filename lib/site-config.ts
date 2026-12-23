@@ -46,15 +46,23 @@ export interface SkillGroup {
 export const skillGroups: SkillGroup[] = [
   {
     id: "programming",
-    category: "Programming",
-    summary: "Core languages for backend services, web apps, and systems problem-solving.",
-    items: ["Python", "JavaScript", "TypeScript", "Java", "C++"],
+    category: "Programming Languages",
+    summary: "Core languages for backend services, algorithms, and systems problem-solving.",
+    items: ["Python", "Java", "C++"],
   },
   {
-    id: "frontend",
-    category: "Frontend",
-    summary: "Accessible, responsive interfaces with modern React and Next.js architecture.",
-    items: ["HTML5", "CSS3", "Tailwind CSS", "React", "Next.js"],
+    id: "webdev",
+    category: "Web Development",
+    summary: "Accessible, responsive web applications with modern JavaScript, TypeScript, React, and Next.js.",
+    items: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+    ],
   },
   {
     id: "backend",

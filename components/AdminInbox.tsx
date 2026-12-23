@@ -92,6 +92,15 @@ export function AdminInbox() {
   const [pendingDeleteTarget, setPendingDeleteTarget] =
     useState<ContactMessage | null>(null);
 
+  const handleUnauthorized = useCallback((msg: string): boolean => {
+    if (msg === "Unauthorized") {
+      setIsAuthenticated(false);
+      setAuthError("Session expired or unauthorized. Please sign in again.");
+      return true;
+    }
+    return false;
+  }, []);
+
   const loadMessages = useCallback(async () => {
     setLoadingInbox(true);
     setBanner(null);
@@ -101,16 +110,13 @@ export function AdminInbox() {
     } catch (err) {
       const msg =
         err instanceof Error ? err.message : "Failed to load messages.";
-      if (msg === "Unauthorized") {
-        setIsAuthenticated(false);
-        setAuthError("Session expired or unauthorized. Please sign in again.");
-      } else {
+      if (!handleUnauthorized(msg)) {
         setBanner({ type: "error", text: msg });
       }
     } finally {
       setLoadingInbox(false);
     }
-  }, []);
+  }, [handleUnauthorized]);
 
   // Check existing HttpOnly cookie session on mount if Worker URL is configured
   useEffect(() => {
@@ -217,10 +223,12 @@ export function AdminInbox() {
     });
 
     if (!result.ok) {
-      setBanner({
-        type: "error",
-        text: `Could not update status to ${nextStatus}: ${result.error}`,
-      });
+      if (!handleUnauthorized(result.error)) {
+        setBanner({
+          type: "error",
+          text: `Could not update status to ${nextStatus}: ${result.error}`,
+        });
+      }
     }
   };
 
@@ -287,10 +295,12 @@ export function AdminInbox() {
     setReplySubmittingId(null);
 
     if (!result.ok) {
-      setBanner({
-        type: "error",
-        text: `Reply failed to save and was rolled back: ${result.error}`,
-      });
+      if (!handleUnauthorized(result.error)) {
+        setBanner({
+          type: "error",
+          text: `Reply failed to save and was rolled back: ${result.error}`,
+        });
+      }
     }
   };
 
@@ -329,10 +339,12 @@ export function AdminInbox() {
     });
 
     if (!result.ok) {
-      setBanner({
-        type: "error",
-        text: `Failed to delete message (restored): ${result.error}`,
-      });
+      if (!handleUnauthorized(result.error)) {
+        setBanner({
+          type: "error",
+          text: `Failed to delete message (restored): ${result.error}`,
+        });
+      }
     } else {
       setBanner({
         type: "success",
