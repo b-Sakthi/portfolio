@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Lock } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -116,6 +116,11 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   <span className="font-mono-code text-meta text-[#A1A1AA]">
                     {project.category}
                   </span>
+                  {project.projectType && (
+                    <span className="font-mono-code rounded border border-[#F5D90A]/35 bg-[#F5D90A]/10 px-3 py-1 text-xs font-medium text-[#F5D90A]">
+                      {project.projectType}
+                    </span>
+                  )}
                   {project.role && (
                     <span className="font-mono-code rounded border border-[#2A2A2A] bg-[#141414] px-3 py-1 text-xs text-[#F5F5F0]">
                       Role: {project.role}
@@ -156,6 +161,12 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                       <span>View GitHub Repository</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
+                  )}
+                  {project.isPrivateRepo && !project.github && (
+                    <span className="font-mono-code inline-flex min-h-[48px] items-center gap-2 rounded-[8px] border border-[#2A2A2A] bg-[#141414] px-5 py-3 text-sm font-medium text-[#A3A3A3]">
+                      <Lock className="h-4 w-4 text-[#F5D90A]" aria-hidden="true" />
+                      <span>Private Repository</span>
+                    </span>
                   )}
                 </div>
               </div>
@@ -329,10 +340,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
             <div className="rounded-[16px] border border-[#242424] bg-[#141414] p-6 sm:p-8">
               <span className="font-mono-code text-meta text-[#F5D90A]">
-                11 · Development Workflow
+                11 · Testing, Deployment &amp; Delivery
               </span>
               <h2 className="text-subhead mt-3 text-[#F5F5F0]">
-                Engineering &amp; Delivery Process
+                Verification, CI/CD &amp; Hosting
               </h2>
               <ol className="mt-5 space-y-3.5">
                 {project.developmentWorkflow.map((step, index) => (

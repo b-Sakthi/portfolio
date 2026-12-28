@@ -1,7 +1,9 @@
 export const siteConfig = {
   name: "Sakthi B",
   shortName: "SAKTHI B",
-  role: "Cloud & DevOps Systems | Applied AI & Distributed Infrastructure",
+  role: "Software Engineering · Cloud & DevOps · Applied AI",
+  availability: "Open to Software Engineering Internships — 2027",
+  cgpa: "8.1",
   location: "Bengaluru, India",
   email: "sakthibalamurugan06@gmail.com",
   phone: "+91 6362163738",
@@ -18,7 +20,7 @@ export const siteConfig = {
    * Static resume PDF served from public/Sakthi_B_Resume.pdf.
    * /resume/ also remains available as a web view.
    */
-  resumeUrl: "/Sakthi_B_Resume.pdf",
+  resumeUrl: "/resume/",
   /**
    * Cloudflare Worker base URL for contact submissions and admin inbox APIs.
    * Defaults to the production Worker (https://sakthi-portfolio-contact-worker.sakthib.workers.dev);
@@ -36,6 +38,40 @@ export const siteConfig = {
   ).replace(/\/+$/, ""),
 } as const;
 
+export interface AchievementStat {
+  id: string;
+  value: string;
+  label: string;
+  detail: string;
+}
+
+export const achievementStats: AchievementStat[] = [
+  {
+    id: "github-contributions",
+    value: "936+",
+    label: "GitHub Contributions",
+    detail: "Consistent open-source & engineering activity",
+  },
+  {
+    id: "merged-prs",
+    value: "2",
+    label: "Merged Open-Source PRs",
+    detail: "Kubernetes SIGs & Mic92/gitea-mq",
+  },
+  {
+    id: "engineering-projects",
+    value: "6+",
+    label: "Engineering Projects",
+    detail: "Cloud, DevOps, AI & Full-Stack systems",
+  },
+  {
+    id: "cgpa",
+    value: "8.1",
+    label: "CGPA",
+    detail: "B.Tech CSE (Cloud), Alliance University",
+  },
+];
+
 export interface SkillGroup {
   id: string;
   category: string;
@@ -46,72 +82,39 @@ export interface SkillGroup {
 export const skillGroups: SkillGroup[] = [
   {
     id: "programming",
-    category: "Programming Languages",
-    summary: "Core languages for backend services, algorithms, and systems problem-solving.",
-    items: ["Python", "Java", "C++"],
+    category: "Programming",
+    summary: "Core languages for backend services, algorithms, and systems engineering.",
+    items: ["Python", "JavaScript", "TypeScript", "Java", "C++"],
   },
   {
-    id: "webdev",
-    category: "Web Development",
-    summary: "Accessible, responsive web applications with modern JavaScript, TypeScript, React, and Next.js.",
-    items: [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Next.js",
-      "Tailwind CSS",
-    ],
+    id: "frontend",
+    category: "Frontend",
+    summary: "Accessible, responsive interfaces built with modern React and Next.js.",
+    items: ["React", "Next.js", "HTML", "CSS", "Tailwind CSS"],
   },
   {
     id: "backend",
-    category: "Backend & Databases",
-    summary: "Async APIs, relational schemas, atomic concurrency, and real-time persistence.",
-    items: [
-      "FastAPI",
-      "Node.js",
-      "MongoDB",
-      "PostgreSQL",
-      "SQLAlchemy",
-      "Alembic",
-      "Supabase",
-      "MySQL",
-      "REST APIs",
-    ],
+    category: "Backend",
+    summary: "Async APIs, relational data modeling, and scalable server architectures.",
+    items: ["FastAPI", "Node.js", "REST APIs", "SQLAlchemy"],
   },
   {
-    id: "cloud",
-    category: "Cloud & DevOps",
-    summary: "Containerized workloads, serverless cloud runtimes, IaC, and automated CI/CD.",
-    items: [
-      "Docker",
-      "Docker Compose",
-      "Kubernetes",
-      "GitHub Actions",
-      "CI/CD",
-      "GCP Cloud Run",
-      "Azure",
-      "AWS",
-      "Terraform",
-      "Vercel",
-    ],
+    id: "databases",
+    category: "Databases",
+    summary: "Relational and document stores with atomic concurrency and real-time sync.",
+    items: ["PostgreSQL", "MongoDB", "MySQL", "Supabase"],
   },
   {
-    id: "ai-tools",
-    category: "AI/ML & Tools",
-    summary: "Computer vision pipelines, LLM orchestration, caching, and automated testing.",
-    items: [
-      "YOLO",
-      "Ultralytics",
-      "OpenCV",
-      "Groq LLM APIs",
-      "Pytest",
-      "Git",
-      "GitHub",
-      "Linux",
-      "Redis",
-    ],
+    id: "cloud-devops",
+    category: "Cloud and DevOps",
+    summary: "Containerized workloads, orchestration, IaC, and automated CI/CD pipelines.",
+    items: ["Docker", "Kubernetes", "GitHub Actions", "GCP", "AWS", "Terraform"],
+  },
+  {
+    id: "ai-cv",
+    category: "AI and Computer Vision",
+    summary: "Real-time object detection, video analytics, and guarded LLM integrations.",
+    items: ["OpenCV", "YOLO", "LLM APIs"],
   },
 ];
 

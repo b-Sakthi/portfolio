@@ -11,9 +11,9 @@ const navItems = [
   { id: "home", label: "Home", href: "/" },
   { id: "about", label: "About", href: "/about/" },
   { id: "projects", label: "Projects", href: "/projects/" },
-  { id: "open-source", label: "Open Source", href: "/open-source/" },
   { id: "skills", label: "Skills", href: "/skills/" },
   { id: "experience", label: "Experience", href: "/experience/" },
+  { id: "open-source", label: "Open Source", href: "/open-source/" },
   { id: "contact", label: "Contact", href: "/contact/" },
 ] as const;
 
@@ -125,15 +125,14 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <a
+            <Link
               href={siteConfig.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden min-h-[44px] items-center gap-2 rounded-[8px] border border-[#2A2A2A] bg-[#141414] px-4 py-2 text-sm font-medium text-[#F5F5F0] transition-colors hover:border-[#F5D90A] hover:text-[#F5D90A] sm:inline-flex"
+              prefetch={false}
+              className="hidden min-h-[44px] items-center gap-2 rounded-[8px] border border-[#2A2A2A] bg-[#141414] px-4 py-2 text-sm font-medium text-[#FFFFFF] transition-colors hover:border-[#F5D90A] hover:text-[#F5D90A] sm:inline-flex"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Resume</span>
-            </a>
+            </Link>
           </div>
         </div>
       </header>

@@ -27,12 +27,11 @@ export function SkillsSection() {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-16">
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {skillGroups.map((group, idx) => (
             <Reveal
               key={group.id}
               delay={idx * 0.05}
-              className={idx === skillGroups.length - 1 ? "md:col-span-2" : ""}
             >
               <article className="h-full rounded-[16px] border border-[#242424] bg-[#141414] p-6 transition-colors hover:border-[#383838]">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">

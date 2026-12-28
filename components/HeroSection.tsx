@@ -9,31 +9,34 @@ export function HeroSection() {
     <section
       id="home"
       tabIndex={-1}
-      className="relative border-b border-[#242424] pt-8 pb-12 md:pt-12 md:pb-16 lg:pt-14 lg:pb-20"
+      className="hero-tech-bg relative border-b border-[#242424] pt-8 pb-12 md:pt-12 md:pb-16 lg:pt-16 lg:pb-20"
     >
       <div className="portfolio-container">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 md:mb-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#242424] bg-[#141414] px-3.5 py-1.5 text-meta text-[#A1A1AA]">
-            <MapPin className="h-3.5 w-3.5 text-[#F5D90A]" aria-hidden="true" />
-            <span>{siteConfig.location}</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#F5D90A]/35 bg-[#141414] px-3.5 py-1.5 text-meta font-medium text-[#FFFFFF]">
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-full bg-[#F5D90A]"
+            />
+            <span>{siteConfig.availability}</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#242424] bg-[#141414] px-3.5 py-1.5 text-meta text-[#A1A1AA]">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#F5D90A]" />
-            <span>Cloud &amp; DevOps · Applied AI</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#242424] bg-[#141414] px-3.5 py-1.5 text-meta text-[#A3A3A3]">
+            <MapPin className="h-3.5 w-3.5 text-[#F5D90A]" aria-hidden="true" />
+            <span>{siteConfig.location}</span>
           </div>
         </div>
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div className="lg:col-span-7">
-            <h1 className="font-display text-[clamp(2.15rem,1.35rem+3.8vw,4.5rem)] leading-[0.98] font-bold tracking-[-0.03em] text-[#F5F5F0]">
-              <span className="block">I BUILD</span>
-              <span className="block text-[#F5D90A]">CLOUD &amp; DEVOPS</span>
-              <span className="block">SYSTEMS.</span>
+            <h1 className="font-display text-[clamp(2.1rem,1.25rem+3.6vw,4.25rem)] leading-[0.98] font-bold tracking-[-0.03em] text-[#FFFFFF]">
+              <span className="block">SOFTWARE</span>
+              <span className="block text-[#F5D90A]">ENGINEERING.</span>
+              <span className="block">CLOUD. DEVOPS.</span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#A1A1AA] md:mt-6 md:text-lg">
-              Final-year CSE (Cloud) student. I built LinLearn, a browser-native Linux &amp; DevOps training platform, and contributed frontend and CI/CD to RetailIQ, a YOLO-based retail analytics system.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#A3A3A3] md:mt-6 md:text-lg">
+              Building scalable applications, developer tools, and intelligent systems.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3.5 md:mt-7">
@@ -46,15 +49,14 @@ export function HeroSection() {
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </Link>
 
-              <a
+              <Link
                 href={siteConfig.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-[8px] border border-[#2A2A2A] bg-[#141414] px-5 py-3 font-display text-sm font-semibold text-[#F5F5F0] transition-colors hover:border-[#F5D90A] hover:text-[#F5D90A]"
+                prefetch={false}
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-[8px] border border-[#2A2A2A] bg-[#141414] px-5 py-3 font-display text-sm font-semibold text-[#FFFFFF] transition-colors hover:border-[#F5D90A] hover:text-[#F5D90A]"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Download Resume</span>
-              </a>
+              </Link>
 
               <Link
                 href="/contact/"
