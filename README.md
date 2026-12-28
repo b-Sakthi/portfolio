@@ -8,7 +8,7 @@ Personal software engineering portfolio built with **Next.js App Router**, **Typ
 
 - `/` — Home (Hero, Featured Projects, Open Source Contributions, About & Skills overview, Contact CTA)
 - `/about/` — Background, engineering focus, and education
-- `/projects/` — Project gallery (`Tandora`, `LinLearn`, `CinTic`, `RetailIQ`, `Smart Water Hydro System`, `SystemLab`)
+- `/projects/` — Project gallery (`Tandora`, `LinLearn`, `CinTic`, `SystemLab`, `RetailIQ`, `Smart Water Hydro System`)
 - `/projects/[slug]/` — Static-generated project case studies and architecture diagrams
 - `/open-source/` — Merged upstream open-source contributions (`Mic92/gitea-mq` `#165`, `kubernetes-sigs/cluster-api-ipam-provider-in-cluster` `#432`)
 - `/skills/` — Categorized technical stack

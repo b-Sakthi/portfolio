@@ -487,8 +487,159 @@ export const projects: ProjectCaseStudy[] = [
     ],
   },
   {
-    slug: "retailiq",
+    slug: "systemlab",
     number: "04",
+    name: "SystemLab",
+    tagline: "Interactive System Design & Architecture Simulator",
+    category: "Distributed Systems · Simulation · Cloud",
+    role: "Full-Stack & Systems",
+    oneLineDescription:
+      "Open-access (no login required) interactive system design and distributed systems learning platform combining a React Flow architecture builder, deterministic tick-by-tick workload simulator, failure injection, and 8 scored engineering challenges.",
+    contributionSummary:
+      "Built the end-to-end Next.js & TypeScript platform with a React Flow visual canvas, deterministic simulation engine, topology validator, Prisma/PostgreSQL persistence, and Cloudflare Workers deployment.",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "React Flow",
+      "Recharts",
+      "Prisma",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "Docker",
+      "Cloudflare Workers",
+    ],
+    github: "https://github.com/b-Sakthi/systemdes",
+    live: "https://systemdes.systemdes.workers.dev/",
+    githubNote: "Official GitHub repository for SystemLab (systemdes).",
+    visualTheme: {
+      accentLabel: "Simulation Engine · Live",
+      metricBadges: [
+        "No Auth Required",
+        "React Flow Canvas",
+        "8 Build Challenges",
+      ],
+    },
+    overview:
+      "SystemLab is an interactive, open-access system design and distributed systems learning platform (no authentication required) built with Next.js, TypeScript, React Flow, Recharts, Prisma, and PostgreSQL. It unites a 10-module curriculum, 5 real-world architecture case studies, a node-and-edge architecture builder, and a deterministic workload simulator in one workspace so learners can wire multi-tier architectures, inject failures, and evaluate designs against quantitative SLA targets.",
+    whyIChoseThis:
+      "System design is usually taught through static diagrams and abstract blog posts, making it hard to build intuition for how cache hit ratios, read/write splits, queue drain rates, database indexing, or traffic spikes affect throughput and tail latency.",
+    realWorldProblem:
+      "Learners studying distributed systems lack immediate, quantitative feedback on how architectural decisions impact p95 latency, queue depth, origin load, and error rates under realistic or failing traffic conditions.",
+    problemStatement:
+      "Turn static architecture diagrams into deterministic, inspectable simulations paired with progressive lessons, guided build challenges, topology validation, and persistent progress tracking—accessible immediately without an account.",
+    objectives: [
+      "Deliver 10 progressive system design modules with live mini-experiments, knowledge checks, and a final 10-question assessment.",
+      "Build an interactive React Flow architecture canvas supporting 10 configurable component types with save/load/delete persistence.",
+      "Implement a deterministic tick-by-tick simulation engine modeling throughput, origin/DB load, queue depth, error rates, and p95 latency.",
+      "Support failure injection (node failures, disabled caches, 3x traffic spikes, provider failures) and automated challenge scoring out of 100.",
+    ],
+    proposedSolution:
+      "Architected a full-stack Next.js App Router application backed by a deterministic simulation and topology validation engine in TypeScript, Recharts telemetry visualizations, Prisma/PostgreSQL persistence, and Cloudflare Workers edge deployment.",
+    architectureSummary:
+      "Browser UI built with React 19, React Flow, and Recharts communicates with Next.js App Router pages and API route handlers (/api/health, /api/designs, /api/lessons/[slug]/progress, /api/challenges/[slug]/evaluate). Domain logic runs in deterministic TypeScript modules (engine.ts, validator.ts, challenges.ts) while Prisma manages PostgreSQL 16 persistence.",
+    architectureNodes: [
+      {
+        id: "canvas",
+        label: "React Flow & Recharts UI",
+        sublabel: "Visual Builder & Telemetry Charts",
+        layer: "client",
+      },
+      {
+        id: "nextjs",
+        label: "Next.js App Router",
+        sublabel: "Pages & API Route Handlers",
+        layer: "api",
+      },
+      {
+        id: "engine",
+        label: "Simulation Engine",
+        sublabel: "Tick Engine · Topology Validator · Scorer",
+        layer: "intelligence",
+      },
+      {
+        id: "prisma",
+        label: "Prisma + PostgreSQL",
+        sublabel: "Designs · Progress · Challenge Submissions",
+        layer: "data",
+      },
+      {
+        id: "deploy",
+        label: "Cloudflare Workers & Docker",
+        sublabel: "Edge Hosting · Containerized Postgres",
+        layer: "ops",
+      },
+    ],
+    architectureFlows: [
+      {
+        from: "React Flow & Recharts UI",
+        to: "Next.js App Router",
+        label: "Graph edits & simulation runs",
+      },
+      {
+        from: "Next.js App Router",
+        to: "Simulation Engine",
+        label: "Topology validation & tick evaluation",
+      },
+      {
+        from: "Next.js App Router",
+        to: "Prisma + PostgreSQL",
+        label: "Persist designs, quiz scores & submissions",
+      },
+      {
+        from: "Cloudflare Workers & Docker",
+        to: "Next.js App Router",
+        label: "Edge serving & local container stack",
+      },
+    ],
+    contributions: [
+      "Built the 10-node-type React Flow architecture builder with configurable replicas, capacity RPS, base latency, cache hit ratios, indexing, and rate limits.",
+      "Engineered the deterministic tick-by-tick workload simulation engine and topology validator with failure-injection scenarios.",
+      "Implemented 8 real-world system design build challenges (URL Shortener, Real-Time Chat, Video Streaming, Flash Sale, Notification System, Ride-Sharing, Food Delivery, Social News Feed) with 3-tier progressive hints and 0–100 scoring.",
+      "Created 10 interactive curriculum modules, a 10-question final assessment, and 5 baseline-vs-optimized case studies with Recharts visualizations.",
+      "Configured Prisma + PostgreSQL persistence, Docker Compose multi-stage builds, Vitest unit tests, and Cloudflare Workers deployment.",
+    ],
+    importantFeatures: [
+      "Zero-friction open access with no authentication gate",
+      "10 interactive system design lessons & final knowledge assessment",
+      "React Flow visual architecture builder with 10 component types",
+      "Deterministic tick-by-tick workload simulator & p95 latency modeling",
+      "Failure injection (node failure, cache disabled, 3x spike, provider failure)",
+      "Connection topology validator & 0–100 challenge evaluator across 8 challenges",
+      "5 real-world case studies with baseline vs. optimized comparisons",
+    ],
+    developmentWorkflow: [
+      "Modular TypeScript domain engine tested with Vitest for deterministic simulation and validation rules.",
+      "Containerized local PostgreSQL 16 and Next.js production builds via multi-stage Docker Compose.",
+      "Edge deployment on Cloudflare Workers with live preview at systemdes.systemdes.workers.dev.",
+    ],
+    technicalChallenges: [
+      "Modeling realistic distributed systems behavior (queue buildup, cache offload, DB saturation, and p95 tail latency) deterministically in the browser/server.",
+      "Validating arbitrary user-drawn node-and-edge topologies so invalid direct paths or missing clients produce clear architectural feedback.",
+    ],
+    howISolvedChallenges: [
+      "Designed a tick-based simulation engine (engine.ts) with explicit capacity, hit-ratio, drain-rate, and failure-injection parameters.",
+      "Built a dedicated topology validator (validator.ts) enforcing valid component-to-component edges and pairing it with 3-tier progressive hints.",
+    ],
+    screenshotNote:
+      "Interactive system preview shown above. Illustrates the React Flow architecture canvas, deterministic tick simulation telemetry, failure-injection controls, and SLA challenge evaluation.",
+    resultsAndLimitations: {
+      implemented: [
+        "Live Next.js + TypeScript deployment on Cloudflare Workers featuring 10 curriculum modules, 5 case studies, 8 scored build challenges, and the React Flow architecture builder.",
+      ],
+      limitations: [
+        "Persistence features (saving custom designs and challenge submissions) require an active PostgreSQL connection configured via DATABASE_URL.",
+        "Simulation metrics are deterministic approximations designed for architectural intuition rather than live production load testing.",
+      ],
+    },
+    whatILearned: [
+      "Translating distributed systems concepts—caching, read replicas, async queues, and backpressure—into deterministic simulation models.",
+      "Building complex interactive node-graph editors with React Flow and pairing them with real-time Recharts telemetry.",
+      "Deploying full-stack Next.js App Router applications to Cloudflare Workers and managing Prisma + PostgreSQL schemas.",
+    ],
+  },
+  {
+    slug: "retailiq",
+    number: "05",
     name: "RetailIQ",
     tagline: "Smart Retail Video Analytics",
     category: "Computer Vision · Full Stack · MLOps",
@@ -656,7 +807,7 @@ export const projects: ProjectCaseStudy[] = [
   },
   {
     slug: "smart-water-hydro",
-    number: "05",
+    number: "06",
     name: "Smart Water Hydro System",
     tagline: "IoT Full-Stack Dashboard",
     category: "Cloud · IoT · Real-Time Systems",
@@ -788,156 +939,6 @@ export const projects: ProjectCaseStudy[] = [
       "Packaging Python APIs in Docker for stateless, serverless execution on GCP Cloud Run.",
       "Using real-time cloud database synchronization to simplify live IoT dashboards.",
       "Setting up automated CI/CD workflows to eliminate manual deployment steps.",
-    ],
-  },
-  {
-    slug: "systemlab",
-    number: "06",
-    name: "SystemLab",
-    tagline: "Interactive System Design & Architecture Simulator",
-    category: "Distributed Systems · Simulation · Cloud",
-    role: "Full-Stack & Systems",
-    oneLineDescription:
-      "Interactive system design and distributed systems learning platform combining a React Flow architecture builder, deterministic tick-by-tick workload simulator, failure injection, and 8 scored engineering challenges.",
-    contributionSummary:
-      "Built the end-to-end Next.js & TypeScript platform with a React Flow visual canvas, deterministic simulation engine, topology validator, Prisma/PostgreSQL persistence, and Cloudflare Workers deployment.",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "React Flow",
-      "Recharts",
-      "Prisma",
-      "PostgreSQL",
-      "Tailwind CSS",
-      "Docker",
-      "Cloudflare Workers",
-    ],
-    github: "https://github.com/b-Sakthi/systemdes",
-    live: "https://systemdes.systemdes.workers.dev/",
-    githubNote: "Official GitHub repository for SystemLab (systemdes).",
-    visualTheme: {
-      accentLabel: "Simulation Engine · Live",
-      metricBadges: [
-        "React Flow Canvas",
-        "Deterministic Simulator",
-        "8 Build Challenges",
-      ],
-    },
-    overview:
-      "SystemLab is an interactive system design and distributed systems learning platform built with Next.js, TypeScript, React Flow, Recharts, Prisma, and PostgreSQL. It unites a 10-module curriculum, 5 real-world architecture case studies, a node-and-edge architecture builder, and a deterministic workload simulator in one workspace so learners can wire multi-tier architectures, inject failures, and evaluate designs against quantitative SLA targets.",
-    whyIChoseThis:
-      "System design is usually taught through static diagrams and abstract blog posts, making it hard to build intuition for how cache hit ratios, read/write splits, queue drain rates, database indexing, or traffic spikes affect throughput and tail latency.",
-    realWorldProblem:
-      "Learners studying distributed systems lack immediate, quantitative feedback on how architectural decisions impact p95 latency, queue depth, origin load, and error rates under realistic or failing traffic conditions.",
-    problemStatement:
-      "Turn static architecture diagrams into deterministic, inspectable simulations paired with progressive lessons, guided build challenges, topology validation, and persistent progress tracking.",
-    objectives: [
-      "Deliver 10 progressive system design modules with live mini-experiments, knowledge checks, and a final 10-question assessment.",
-      "Build an interactive React Flow architecture canvas supporting 10 configurable component types with save/load/delete persistence.",
-      "Implement a deterministic tick-by-tick simulation engine modeling throughput, origin/DB load, queue depth, error rates, and p95 latency.",
-      "Support failure injection (node failures, disabled caches, 3x traffic spikes, provider failures) and automated challenge scoring out of 100.",
-    ],
-    proposedSolution:
-      "Architected a full-stack Next.js App Router application backed by a deterministic simulation and topology validation engine in TypeScript, Recharts telemetry visualizations, Prisma/PostgreSQL persistence, and Cloudflare Workers edge deployment.",
-    architectureSummary:
-      "Browser UI built with React 19, React Flow, and Recharts communicates with Next.js App Router pages and API route handlers (/api/health, /api/designs, /api/lessons/[slug]/progress, /api/challenges/[slug]/evaluate). Domain logic runs in deterministic TypeScript modules (engine.ts, validator.ts, challenges.ts) while Prisma manages PostgreSQL 16 persistence.",
-    architectureNodes: [
-      {
-        id: "canvas",
-        label: "React Flow & Recharts UI",
-        sublabel: "Visual Builder & Telemetry Charts",
-        layer: "client",
-      },
-      {
-        id: "nextjs",
-        label: "Next.js App Router",
-        sublabel: "Pages & API Route Handlers",
-        layer: "api",
-      },
-      {
-        id: "engine",
-        label: "Simulation Engine",
-        sublabel: "Tick Engine · Topology Validator · Scorer",
-        layer: "intelligence",
-      },
-      {
-        id: "prisma",
-        label: "Prisma + PostgreSQL",
-        sublabel: "Designs · Progress · Challenge Submissions",
-        layer: "data",
-      },
-      {
-        id: "deploy",
-        label: "Cloudflare Workers & Docker",
-        sublabel: "Edge Hosting · Containerized Postgres",
-        layer: "ops",
-      },
-    ],
-    architectureFlows: [
-      {
-        from: "React Flow & Recharts UI",
-        to: "Next.js App Router",
-        label: "Graph edits & simulation runs",
-      },
-      {
-        from: "Next.js App Router",
-        to: "Simulation Engine",
-        label: "Topology validation & tick evaluation",
-      },
-      {
-        from: "Next.js App Router",
-        to: "Prisma + PostgreSQL",
-        label: "Persist designs, quiz scores & submissions",
-      },
-      {
-        from: "Cloudflare Workers & Docker",
-        to: "Next.js App Router",
-        label: "Edge serving & local container stack",
-      },
-    ],
-    contributions: [
-      "Built the 10-node-type React Flow architecture builder with configurable replicas, capacity RPS, base latency, cache hit ratios, indexing, and rate limits.",
-      "Engineered the deterministic tick-by-tick workload simulation engine and topology validator with failure-injection scenarios.",
-      "Implemented 8 real-world system design build challenges (URL Shortener, Real-Time Chat, Video Streaming, Flash Sale, Notification System, Ride-Sharing, Food Delivery, Social News Feed) with 3-tier progressive hints and 0–100 scoring.",
-      "Created 10 interactive curriculum modules, a 10-question final assessment, and 5 baseline-vs-optimized case studies with Recharts visualizations.",
-      "Configured Prisma + PostgreSQL persistence, Docker Compose multi-stage builds, Vitest unit tests, and Cloudflare Workers deployment.",
-    ],
-    importantFeatures: [
-      "10 interactive system design lessons & final knowledge assessment",
-      "React Flow visual architecture builder with 10 component types",
-      "Deterministic tick-by-tick workload simulator & p95 latency modeling",
-      "Failure injection (node failure, cache disabled, 3x spike, provider failure)",
-      "Connection topology validator & 0–100 challenge evaluator across 8 challenges",
-      "5 real-world case studies with baseline vs. optimized comparisons",
-    ],
-    developmentWorkflow: [
-      "Modular TypeScript domain engine tested with Vitest for deterministic simulation and validation rules.",
-      "Containerized local PostgreSQL 16 and Next.js production builds via multi-stage Docker Compose.",
-      "Edge deployment on Cloudflare Workers with live preview at systemdes.systemdes.workers.dev.",
-    ],
-    technicalChallenges: [
-      "Modeling realistic distributed systems behavior (queue buildup, cache offload, DB saturation, and p95 tail latency) deterministically in the browser/server.",
-      "Validating arbitrary user-drawn node-and-edge topologies so invalid direct paths or missing clients produce clear architectural feedback.",
-    ],
-    howISolvedChallenges: [
-      "Designed a tick-based simulation engine (engine.ts) with explicit capacity, hit-ratio, drain-rate, and failure-injection parameters.",
-      "Built a dedicated topology validator (validator.ts) enforcing valid component-to-component edges and pairing it with 3-tier progressive hints.",
-    ],
-    screenshotNote:
-      "Interactive system preview shown above. Illustrates the React Flow architecture canvas, deterministic tick simulation telemetry, failure-injection controls, and SLA challenge evaluation.",
-    resultsAndLimitations: {
-      implemented: [
-        "Live Next.js + TypeScript deployment on Cloudflare Workers featuring 10 curriculum modules, 5 case studies, 8 scored build challenges, and the React Flow architecture builder.",
-      ],
-      limitations: [
-        "Persistence features (saving custom designs and challenge submissions) require an active PostgreSQL connection configured via DATABASE_URL.",
-        "Simulation metrics are deterministic approximations designed for architectural intuition rather than live production load testing.",
-      ],
-    },
-    whatILearned: [
-      "Translating distributed systems concepts—caching, read replicas, async queues, and backpressure—into deterministic simulation models.",
-      "Building complex interactive node-graph editors with React Flow and pairing them with real-time Recharts telemetry.",
-      "Deploying full-stack Next.js App Router applications to Cloudflare Workers and managing Prisma + PostgreSQL schemas.",
     ],
   },
 ];
