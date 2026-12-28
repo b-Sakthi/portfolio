@@ -314,6 +314,81 @@ export function ProjectVisual({ slug, title }: ProjectVisualProps) {
           </div>
         </div>
       )}
+
+      {slug === "systemlab" && (
+        <div className="flex h-full flex-col justify-between gap-2.5 p-3.5 sm:p-4">
+          {/* Top Pipeline Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono-code rounded bg-[#F5D90A] px-2 py-0.5 text-[11px] font-semibold text-[#0B0B0B]">
+              React Flow + Simulator
+            </span>
+            <span className="font-mono-code text-[11px] text-[#A1A1AA]">
+              8 Challenges · 10 Modules
+            </span>
+          </div>
+
+          {/* Architecture Canvas + Telemetry Grid */}
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
+            <div className="rounded-[8px] border border-[#2A2A2A] bg-[#141414] p-2.5 transition-colors duration-300 group-hover:border-[#F5D90A]/35 sm:col-span-7">
+              <div className="flex items-center justify-between text-[10px]">
+                <span className="font-mono-code text-[#A1A1AA]">
+                  ARCHITECTURE CANVAS
+                </span>
+                <span className="font-mono-code inline-flex items-center gap-1 text-[#F5D90A]">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-[#F5D90A]"
+                  />
+                  SIMULATING
+                </span>
+              </div>
+
+              <div className="mt-2 grid grid-cols-3 gap-1.5 font-mono-code text-[10px]">
+                <div className="rounded border border-[#383838] bg-[#0B0B0B] px-2 py-1.5 text-center text-[#F5F5F0]">
+                  LB
+                </div>
+                <div className="rounded border border-[#F5D90A]/70 bg-[#F5D90A]/10 px-2 py-1.5 text-center text-[#F5D90A]">
+                  Cache
+                </div>
+                <div className="rounded border border-[#383838] bg-[#0B0B0B] px-2 py-1.5 text-center text-[#F5F5F0]">
+                  Queue
+                </div>
+              </div>
+
+              <div className="mt-2 flex items-center justify-between rounded bg-[#0B0B0B] px-2 py-1 font-mono-code text-[10px]">
+                <span className="text-[#A1A1AA]">TARGET SLA</span>
+                <span className="text-[#F5D90A]">10,000 RPS · &lt;60ms</span>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between gap-1.5 rounded-[8px] border border-[#2A2A2A] bg-[#141414] p-2.5 sm:col-span-5">
+              <span className="font-mono-code text-[10px] text-[#A1A1AA]">
+                TICK ENGINE
+              </span>
+              <div className="space-y-1.5 font-mono-code text-[10px]">
+                <div className="flex items-center justify-between rounded bg-[#0B0B0B] px-2 py-1 text-[#F5F5F0]">
+                  <span>p95 Latency</span>
+                  <span className="text-[#F5D90A]">42ms</span>
+                </div>
+                <div className="flex items-center justify-between rounded bg-[#0B0B0B] px-2 py-1 text-[#F5F5F0]">
+                  <span>Fault Mode</span>
+                  <span>3x Spike</span>
+                </div>
+                <div className="flex items-center justify-between rounded bg-[#0B0B0B] px-2 py-1 text-[#F5D90A]">
+                  <span>Score</span>
+                  <span>96 / 100</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Footer Bar */}
+          <div className="flex items-center justify-between border-t border-[#242424] pt-2 font-mono-code text-[11px] text-[#A1A1AA]">
+            <span>Next.js · Prisma · Postgres</span>
+            <span>Cloudflare Workers</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

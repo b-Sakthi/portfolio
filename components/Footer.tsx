@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUp } from "lucide-react";
+import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 
 export function Footer() {
@@ -51,6 +52,13 @@ export function Footer() {
           >
             LinkedIn
           </a>
+          <Link
+            href="/links/"
+            prefetch={false}
+            className="inline-flex min-h-[44px] items-center text-sm text-[#A1A1AA] transition-colors hover:text-[#F5D90A]"
+          >
+            Links
+          </Link>
           <button
             type="button"
             onClick={scrollToTop}

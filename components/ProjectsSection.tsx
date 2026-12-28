@@ -25,9 +25,9 @@ export function ProjectsSection() {
             </div>
 
             <p className="max-w-md text-sm leading-relaxed text-[#A1A1AA] md:text-base">
-              Five full-stack, cloud, AI, and frontend systems built with an
-              emphasis on architecture, concurrency, security, and responsive
-              delivery.
+              Six full-stack, cloud, AI, and distributed systems projects built
+              with an emphasis on architecture, concurrency, security, and
+              responsive delivery.
             </p>
           </div>
         </Reveal>
@@ -53,7 +53,8 @@ export function ProjectsSection() {
                   <div className="transition-transform duration-300 group-hover:-translate-y-0.5">
                     {(project.slug === "cintic" ||
                       project.slug === "linlearn" ||
-                      project.slug === "tandora") &&
+                      project.slug === "tandora" ||
+                      project.slug === "systemlab") &&
                     project.live ? (
                       <a
                         href={project.live}

@@ -134,7 +134,7 @@ export const educationAndCertifications: CredentialItem[] = [
     institution: "Alliance University",
     period: "2023 – 2027",
     location: "Bengaluru, India",
-    highlight: "CGPA: 7.9 / 10",
+    highlight: "CGPA: 8.1 / 10",
     details:
       "Undergraduate specialization in cloud computing, distributed systems, full-stack software engineering, and applied AI.",
   },
