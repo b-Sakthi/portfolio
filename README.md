@@ -1,12 +1,14 @@
 # Sakthi B — Developer Portfolio
 
+**Live Portfolio:** [https://sakthib.pages.dev/](https://sakthib.pages.dev/)
+
 Personal software engineering portfolio built with **Next.js App Router**, **TypeScript**, and **Tailwind CSS**, exported as a static site (`output: "export"`) for **Cloudflare Pages** and paired with a **Cloudflare Worker + D1** backend for contact submissions, Telegram alerts, analytics, and an admin inbox.
 
 ## Architecture & Routes
 
 - `/` — Home (Hero, Featured Projects, Open Source Contributions, About & Skills overview, Contact CTA)
 - `/about/` — Background, engineering focus, and education
-- `/projects/` — Project gallery (`RetailIQ`, `CinTic`, `LinLearn`, `Smart Water Hydro System`, `Tandora`)
+- `/projects/` — Project gallery (`Tandora`, `LinLearn`, `CinTic`, `RetailIQ`, `Smart Water Hydro System`, `SystemLab`)
 - `/projects/[slug]/` — Static-generated project case studies and architecture diagrams
 - `/open-source/` — Merged upstream open-source contributions (`Mic92/gitea-mq` `#165`, `kubernetes-sigs/cluster-api-ipam-provider-in-cluster` `#432`)
 - `/skills/` — Categorized technical stack
