@@ -21,10 +21,10 @@ export interface OpenSourceContribution {
 }
 
 export const openSourceStats: OpenSourceStat[] = [
-  { value: "2", label: "Merged Pull Requests" },
-  { value: "2", label: "Open Source Repositories" },
+  { value: "3", label: "Merged Pull Requests" },
+  { value: "3", label: "Open Source Repositories" },
   { value: "1", label: "Kubernetes SIGs Contribution" },
-  { value: "Cloud & DevOps", label: "Contributions" },
+  { value: "Cloud & Backend", label: "Contributions" },
 ];
 
 export const openSourceContributions: OpenSourceContribution[] = [
@@ -74,5 +74,28 @@ export const openSourceContributions: OpenSourceContribution[] = [
     technologies: ["Git", "Gitea", "Containers", "Process Management"],
     repositoryUrl: "https://github.com/Mic92/gitea-mq",
     pullRequestUrl: "https://github.com/Mic92/gitea-mq/pull/165",
+  },
+  {
+    id: "bondfoundry-303",
+    project: "BondFoundry",
+    repositoryName: "esploro-group/bondfoundry",
+    organization: "esploro-group",
+    organizationLabel: "Organization",
+    prNumber: "#303",
+    title: "fix: validate scenario shift types and custom shifts",
+    status: "Merged",
+    category: "Backend / API Validation",
+    description:
+      "Implemented strict Pydantic Literal validation for scenario shift types, required non-empty custom_shifts for custom scenarios, and ensured invalid requests return HTTP 422 instead of HTTP 500 across pricing and reports endpoints.",
+    technicalContributions: [
+      "Implemented strict Pydantic Literal validation for supported scenario shift types.",
+      "Added validation requiring non-empty custom_shifts for custom scenarios.",
+      "Fixed invalid request handling in both pricing and reports scenario endpoints (HTTP 422 instead of HTTP 500).",
+      "Added API tests covering invalid shift types and missing, null, and empty custom shifts (22 API tests passing).",
+      "Merged into esploro-group/bondfoundry (commit 0dd9783).",
+    ],
+    technologies: ["Python", "Pydantic", "FastAPI", "pytest"],
+    repositoryUrl: "https://github.com/esploro-group/bondfoundry",
+    pullRequestUrl: "https://github.com/esploro-group/bondfoundry/pull/303",
   },
 ];

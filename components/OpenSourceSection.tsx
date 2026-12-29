@@ -55,7 +55,7 @@ export function OpenSourceSection({
           ))}
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 lg:gap-8">
           {openSourceContributions.map((item, idx) => (
             <Reveal key={item.id} delay={idx * 0.05}>
               <article className="group flex h-full flex-col justify-between rounded-[16px] border border-[#242424] bg-[#141414] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F5D90A]/55 sm:p-6">
