@@ -21,10 +21,10 @@ export interface OpenSourceContribution {
 }
 
 export const openSourceStats: OpenSourceStat[] = [
-  { value: "3", label: "Merged Pull Requests" },
-  { value: "3", label: "Open Source Repositories" },
+  { value: "4", label: "Merged Pull Requests" },
+  { value: "4", label: "Open Source Repositories" },
   { value: "1", label: "Kubernetes SIGs Contribution" },
-  { value: "Cloud & Backend", label: "Contributions" },
+  { value: "Cloud, Infra & Backend", label: "Contributions" },
 ];
 
 export const openSourceContributions: OpenSourceContribution[] = [
@@ -97,5 +97,34 @@ export const openSourceContributions: OpenSourceContribution[] = [
     technologies: ["Python", "Pydantic", "FastAPI", "pytest"],
     repositoryUrl: "https://github.com/esploro-group/bondfoundry",
     pullRequestUrl: "https://github.com/esploro-group/bondfoundry/pull/303",
+  },
+  {
+    id: "pyinfra-2300",
+    project: "pyinfra",
+    repositoryName: "pyinfra-dev/pyinfra",
+    organization: "pyinfra-dev",
+    organizationLabel: "Organization",
+    prNumber: "#2300",
+    title: "fix(facts.deb): fix DebPackage detection for removed Debian packages",
+    status: "Merged",
+    category: "Infrastructure Automation / Linux",
+    description:
+      "Fixed DebPackage incorrectly reporting removed Debian packages as installed by inspecting the Status field in dpkg -s output while preserving .deb archive inspection via dpkg -I.",
+    technicalContributions: [
+      "Updated DebPackage.process() to inspect the Status field in dpkg -s output.",
+      "Ensured removed-but-configured and purged packages are accurately detected.",
+      "Preserved Debian .deb archive inspection using dpkg -I.",
+      "Added regression tests for installed, removed-but-configured, and purged package states (10 DebPackage, 2 DebPackages, and 569 facts tests passing; Ruff and lint checks passed).",
+      "Merged into pyinfra-dev/pyinfra (commit f4467ae).",
+    ],
+    technologies: [
+      "Python",
+      "pytest",
+      "Regex",
+      "Linux Package Management",
+      "Git",
+    ],
+    repositoryUrl: "https://github.com/pyinfra-dev/pyinfra",
+    pullRequestUrl: "https://github.com/pyinfra-dev/pyinfra/pull/2300",
   },
 ];

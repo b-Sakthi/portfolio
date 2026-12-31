@@ -54,9 +54,9 @@ export const achievementStats: AchievementStat[] = [
   },
   {
     id: "merged-prs",
-    value: "3",
+    value: "4",
     label: "Merged Open-Source PRs",
-    detail: "Kubernetes SIGs, BondFoundry & Mic92/gitea-mq",
+    detail: "Kubernetes SIGs, pyinfra, BondFoundry & Mic92/gitea-mq",
   },
   {
     id: "engineering-projects",
@@ -120,7 +120,7 @@ export const skillGroups: SkillGroup[] = [
 
 export interface CredentialItem {
   index: string;
-  type: "Education" | "Certification";
+  type: "Education" | "Certification" | "Internship";
   title: string;
   institution: string;
   period: string;
@@ -143,6 +143,17 @@ export const educationAndCertifications: CredentialItem[] = [
   },
   {
     index: "02",
+    type: "Internship",
+    title: "Quantum Computing Virtual Internship",
+    institution: "1M1B (Supported by AICTE · IBM SkillsBuild)",
+    period: "Nov – Dec 2026 (6 weeks)",
+    location: "Virtual",
+    highlight: "Completed · Dec 30, 2026",
+    details:
+      "6-week virtual internship program in Quantum Computing organized by 1M1B and supported by AICTE in collaboration with IBM SkillsBuild.",
+  },
+  {
+    index: "03",
     type: "Certification",
     title: "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
     institution: "Oracle",
@@ -153,7 +164,7 @@ export const educationAndCertifications: CredentialItem[] = [
       "Industry certification covering foundational AI/ML concepts, large language models, generative AI workflows, and Oracle Cloud Infrastructure AI services (2025 exam edition, awarded 2026).",
   },
   {
-    index: "03",
+    index: "04",
     type: "Certification",
     title: "Microsoft Azure Fundamentals (AZ-900)",
     institution: "Microsoft",
@@ -164,7 +175,7 @@ export const educationAndCertifications: CredentialItem[] = [
       "Validated understanding of cloud architecture concepts, Azure core services, security, governance, and pricing models.",
   },
   {
-    index: "04",
+    index: "05",
     type: "Certification",
     title: "Introduction to HTML5",
     institution: "Coursera",
