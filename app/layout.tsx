@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { FloatingActionButton } from "@/components/FloatingActionButton";
 import { MotionProvider } from "@/components/MotionProvider";
+import { OfflineServiceWorker } from "@/components/OfflineServiceWorker";
 import { getPersonAndWebSiteJsonLd } from "@/lib/jsonld";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
@@ -140,6 +141,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <MotionProvider>
+          <OfflineServiceWorker />
           <AnalyticsTracker />
           {children}
           <FloatingActionButton />
