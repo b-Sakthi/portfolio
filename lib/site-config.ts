@@ -20,7 +20,7 @@ export const siteConfig = {
    * Static resume PDF served from public/Sakthi_B_Resume.pdf.
    * /resume/ also remains available as a web view.
    */
-  resumeUrl: "/resume/",
+  resumeUrl: "/Sakthi_B_Resume.pdf",
   /**
    * Cloudflare Worker base URL for contact submissions and admin inbox APIs.
    * Defaults to the production Worker (https://sakthi-portfolio-contact-worker.sakthib.workers.dev);

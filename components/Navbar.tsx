@@ -125,14 +125,15 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link
+            <a
               href={siteConfig.resumeUrl}
-              prefetch={false}
+              target="_blank"
+              rel="noopener noreferrer"
               className="hidden min-h-[44px] items-center gap-2 rounded-[8px] border border-[#2A2A2A] bg-[#141414] px-4 py-2 text-sm font-medium text-[#FFFFFF] transition-colors hover:border-[#F5D90A] hover:text-[#F5D90A] sm:inline-flex"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Resume</span>
-            </Link>
+            </a>
           </div>
         </div>
       </header>

@@ -49,14 +49,16 @@ export function HeroSection() {
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </Link>
 
-              <Link
+              <a
                 href={siteConfig.resumeUrl}
-                prefetch={false}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-[8px] border border-[#2A2A2A] bg-[#141414] px-5 py-3 font-display text-sm font-semibold text-[#FFFFFF] transition-colors hover:border-[#F5D90A] hover:text-[#F5D90A]"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Download Resume</span>
-              </Link>
+              </a>
 
               <Link
                 href="/contact/"
