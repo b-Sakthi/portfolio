@@ -50,3 +50,13 @@ CREATE INDEX IF NOT EXISTS idx_page_visits_visitor_created
 
 CREATE INDEX IF NOT EXISTS idx_page_visits_path_created
   ON page_visits (path, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS rate_limits (
+  rate_key TEXT PRIMARY KEY,
+  tokens REAL NOT NULL,
+  last_refill REAL NOT NULL,
+  last_allowed INTEGER NOT NULL DEFAULT 1
+);
+
+CREATE INDEX IF NOT EXISTS idx_rate_limits_last_refill
+  ON rate_limits (last_refill ASC);

@@ -296,7 +296,7 @@ test("2. Excessive contact submissions return 429 with Retry-After", async () =>
     env
   );
   assert.equal(limitedRes.status, 429);
-  assert.equal(limitedRes.headers.get("Retry-After"), "60");
+  assert.equal(limitedRes.headers.get("Retry-After"), "600");
 });
 
 test("3, 4, 5, 6. Invalid JSON, wrong Content-Type, oversized payload, invalid email, and honeypot", async () => {

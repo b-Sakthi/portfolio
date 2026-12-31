@@ -23,11 +23,46 @@ Personal software engineering portfolio built with **Next.js App Router**, **Typ
 - **Backend & Edge:** Cloudflare Workers, Cloudflare D1
 - **Hosting & CI/CD:** Cloudflare Pages, GitHub Actions
 
+## Centralized Token Bucket Rate Limiting
+
+Every public, admin, and unmatched `404` route in the Cloudflare Worker is protected by a distributed **Token Bucket** rate limiter in [worker/src/rate-limit.ts](worker/src/rate-limit.ts), which combines Cloudflare Worker `[[ratelimits]]` edge bindings with an atomic **Cloudflare D1** `rate_limits` table (`tokens`, `last_refill`, `last_allowed`) for continuous token refill across Worker isolates and accurate `Retry-After` headers. Client IPs are identified strictly via Cloudflare's trusted `CF-Connecting-IP` header (spoofed `X-Forwarded-For` headers are ignored), and D1 errors fail closed with HTTP `429`.
+
+| Endpoint | Method(s) | Bucket Capacity | Refill Rate |
+| --- | --- | --- | --- |
+| `/api/contact` | `POST` | 5 tokens | 5 tokens / 600s (10 min) per IP |
+| `/api/admin/auth` | `POST` | 5 tokens | 5 tokens / 300s (5 min) per IP |
+| `/api/admin/*` (mutations) | `POST`, `PATCH`, `DELETE` | 30 tokens | 30 tokens / 60s per IP |
+| `/api/admin/*` (reads) | `GET` | 60 tokens | 60 tokens / 60s per IP |
+| `/api/health`, `/api/analytics/visit`, `/api/admin/logout`, `404` probes | `GET`, `POST` | 60 tokens | 60 tokens / 60s per IP |
+
+## Environment Variables & Cloudflare Setup
+
+1. **Frontend (`.env.example`):**
+   - `NEXT_PUBLIC_SITE_URL` — Canonical site URL (e.g. `https://sakthib.pages.dev`)
+   - `NEXT_PUBLIC_WORKER_URL` — Deployed Cloudflare Worker URL
+2. **Cloudflare Worker (`worker/.dev.vars.example`):**
+   - `ADMIN_TOKEN`, `SESSION_SECRET`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`
+3. **Apply D1 Schema (required before deploying the updated Worker):**
+   ```bash
+   cd worker
+   npx wrangler d1 execute databsa --remote --file=schema.sql
+   ```
+
 ## Local Development
 
 ```bash
+cp .env.example .env.local
 npm install
 npm run dev
+```
+
+To run the Cloudflare Worker locally with D1:
+
+```bash
+cd worker
+cp .dev.vars.example .dev.vars
+npx wrangler d1 execute databsa --local --file=schema.sql
+npx wrangler dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.

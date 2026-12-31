@@ -1,3 +1,10 @@
+import {
+  RATE_LIMIT_RULES,
+  checkDistributedRateLimit,
+  getTrustedClientIp as getValidatedClientIp,
+  type RateLimitRule,
+} from "./rate-limit.ts";
+
 export interface D1PreparedStatementLike {
   bind(...values: unknown[]): D1PreparedStatementLike;
   first<T = Record<string, unknown>>(colName?: string): Promise<T | null>;
@@ -98,8 +105,7 @@ function isOriginAllowed(origin: string, allowedOrigins: Set<string>): boolean {
 }
 
 function getTrustedClientIp(request: Request): string {
-  // Never trust X-Forwarded-For; rely strictly on Cloudflare's CF-Connecting-IP
-  return request.headers.get("CF-Connecting-IP")?.trim() || "local-dev";
+  return getValidatedClientIp(request);
 }
 
 function getCorsHeaders(
@@ -316,13 +322,49 @@ function buildSessionCookieHeader(
   return attrs.join("; ");
 }
 
-async function enforceRateLimit(
-  limiter: RateLimitBindingLike | undefined,
-  key: string
-): Promise<boolean> {
-  if (!limiter) return true;
-  const result = await limiter.limit({ key });
-  return result.success;
+async function enforceEndpointRateLimit(options: {
+  env: WorkerEnv;
+  edgeLimiter: RateLimitBindingLike | undefined;
+  rule: RateLimitRule;
+  clientIp: string;
+  cors: Record<string, string>;
+  method: string;
+  path: string;
+  eventName?: string;
+  errorMessage: string;
+}): Promise<Response | null> {
+  const result = await checkDistributedRateLimit(
+    options.env.DB,
+    options.edgeLimiter,
+    options.rule,
+    options.clientIp
+  );
+
+  if (result.allowed) {
+    return null;
+  }
+
+  if (options.eventName) {
+    logSecurityEvent(options.eventName, {
+      method: options.method,
+      path: options.path,
+      status: 429,
+      reason: `${options.rule.id} rate limit exceeded`,
+    });
+  }
+
+  return jsonResponse(
+    {
+      ok: false,
+      error: options.errorMessage,
+      retryAfter: result.retryAfterSeconds,
+    },
+    429,
+    options.cors,
+    {
+      "Retry-After": String(result.retryAfterSeconds),
+    }
+  );
 }
 
 type JsonParseResult =
@@ -531,15 +573,17 @@ export async function handleRequest(
         { Allow: "GET, OPTIONS" }
       );
     }
-    const allowed = await enforceRateLimit(env.PUBLIC_LIMITER, clientIp);
-    if (!allowed) {
-      return jsonResponse(
-        { ok: false, error: "Too many requests." },
-        429,
-        cors,
-        { "Retry-After": "60" }
-      );
-    }
+    const rateLimited = await enforceEndpointRateLimit({
+      env,
+      edgeLimiter: env.PUBLIC_LIMITER,
+      rule: RATE_LIMIT_RULES.public,
+      clientIp,
+      cors,
+      method: request.method,
+      path,
+      errorMessage: "Too many requests.",
+    });
+    if (rateLimited) return rateLimited;
     return jsonResponse({ ok: true }, 200, cors);
   }
 
@@ -554,15 +598,17 @@ export async function handleRequest(
       );
     }
 
-    const allowed = await enforceRateLimit(env.PUBLIC_LIMITER, clientIp);
-    if (!allowed) {
-      return jsonResponse(
-        { ok: false, error: "Too many requests." },
-        429,
-        cors,
-        { "Retry-After": "60" }
-      );
-    }
+    const rateLimited = await enforceEndpointRateLimit({
+      env,
+      edgeLimiter: env.PUBLIC_LIMITER,
+      rule: RATE_LIMIT_RULES.public,
+      clientIp,
+      cors,
+      method: request.method,
+      path,
+      errorMessage: "Too many requests.",
+    });
+    if (rateLimited) return rateLimited;
 
     const parsed = await parseJsonRequest(request);
     if (!parsed.ok) {
@@ -647,21 +693,18 @@ export async function handleRequest(
       );
     }
 
-    const allowed = await enforceRateLimit(env.CONTACT_LIMITER, clientIp);
-    if (!allowed) {
-      logSecurityEvent("contact_rate_limited", {
-        method: request.method,
-        path,
-        status: 429,
-        reason: "Contact rate limit exceeded",
-      });
-      return jsonResponse(
-        { ok: false, error: "Too many submissions. Please try again shortly." },
-        429,
-        cors,
-        { "Retry-After": "60" }
-      );
-    }
+    const rateLimited = await enforceEndpointRateLimit({
+      env,
+      edgeLimiter: env.CONTACT_LIMITER,
+      rule: RATE_LIMIT_RULES.contact,
+      clientIp,
+      cors,
+      method: request.method,
+      path,
+      eventName: "contact_rate_limited",
+      errorMessage: "Too many submissions. Please try again shortly.",
+    });
+    if (rateLimited) return rateLimited;
 
     const parsed = await parseJsonRequest(request);
     if (!parsed.ok) {
@@ -815,21 +858,18 @@ export async function handleRequest(
       );
     }
 
-    const allowed = await enforceRateLimit(env.ADMIN_AUTH_LIMITER, clientIp);
-    if (!allowed) {
-      logSecurityEvent("admin_auth_rate_limited", {
-        method: request.method,
-        path,
-        status: 429,
-        reason: "Admin auth rate limit exceeded",
-      });
-      return jsonResponse(
-        { ok: false, error: "Too many login attempts. Please try again later." },
-        429,
-        cors,
-        { "Retry-After": "60" }
-      );
-    }
+    const rateLimited = await enforceEndpointRateLimit({
+      env,
+      edgeLimiter: env.ADMIN_AUTH_LIMITER,
+      rule: RATE_LIMIT_RULES.adminAuth,
+      clientIp,
+      cors,
+      method: request.method,
+      path,
+      eventName: "admin_auth_rate_limited",
+      errorMessage: "Too many login attempts. Please try again later.",
+    });
+    if (rateLimited) return rateLimited;
 
     const parsed = await parseJsonRequest(request);
     if (!parsed.ok) {
@@ -903,6 +943,17 @@ export async function handleRequest(
         { Allow: "POST, OPTIONS" }
       );
     }
+    const rateLimited = await enforceEndpointRateLimit({
+      env,
+      edgeLimiter: env.PUBLIC_LIMITER,
+      rule: RATE_LIMIT_RULES.public,
+      clientIp,
+      cors,
+      method: request.method,
+      path,
+      errorMessage: "Too many requests.",
+    });
+    if (rateLimited) return rateLimited;
     return jsonResponse({ ok: true }, 200, cors, {
       "Set-Cookie": buildSessionCookieHeader(url, "", 0),
     });
@@ -941,24 +992,31 @@ export async function handleRequest(
         );
       }
 
-      const writeAllowed = await enforceRateLimit(
-        env.ADMIN_WRITE_LIMITER,
-        "admin-write"
-      );
-      if (!writeAllowed) {
-        logSecurityEvent("admin_write_rate_limited", {
-          method: request.method,
-          path,
-          status: 429,
-          reason: "Admin write rate limit exceeded",
-        });
-        return jsonResponse(
-          { ok: false, error: "Too many admin write operations." },
-          429,
-          cors,
-          { "Retry-After": "60" }
-        );
-      }
+      const writeRateLimited = await enforceEndpointRateLimit({
+        env,
+        edgeLimiter: env.ADMIN_WRITE_LIMITER,
+        rule: RATE_LIMIT_RULES.adminWrite,
+        clientIp: `${clientIp}:admin-write`,
+        cors,
+        method: request.method,
+        path,
+        eventName: "admin_write_rate_limited",
+        errorMessage: "Too many admin write operations.",
+      });
+      if (writeRateLimited) return writeRateLimited;
+    } else if (request.method === "GET") {
+      const readRateLimited = await enforceEndpointRateLimit({
+        env,
+        edgeLimiter: env.PUBLIC_LIMITER,
+        rule: RATE_LIMIT_RULES.adminRead,
+        clientIp: `${clientIp}:admin-read`,
+        cors,
+        method: request.method,
+        path,
+        eventName: "admin_read_rate_limited",
+        errorMessage: "Too many admin requests. Please slow down.",
+      });
+      if (readRateLimited) return readRateLimited;
     }
 
     // GET /api/admin/session
@@ -1389,6 +1447,18 @@ export async function handleRequest(
       );
     }
   }
+
+  const notFoundRateLimited = await enforceEndpointRateLimit({
+    env,
+    edgeLimiter: env.PUBLIC_LIMITER,
+    rule: RATE_LIMIT_RULES.public,
+    clientIp,
+    cors,
+    method: request.method,
+    path,
+    errorMessage: "Too many requests.",
+  });
+  if (notFoundRateLimited) return notFoundRateLimited;
 
   return jsonResponse({ ok: false, error: "Not found." }, 404, cors);
 }
