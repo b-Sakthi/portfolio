@@ -54,9 +54,9 @@ export const achievementStats: AchievementStat[] = [
   },
   {
     id: "merged-prs",
-    value: "4",
+    value: "5",
     label: "Merged Open-Source PRs",
-    detail: "Kubernetes SIGs, pyinfra, BondFoundry & Mic92/gitea-mq",
+    detail: "Kubernetes SIGs, pyinfra, BondFoundry, HTTP Release Gate & gitea-mq",
   },
   {
     id: "engineering-projects",

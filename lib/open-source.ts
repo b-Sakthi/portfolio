@@ -21,8 +21,8 @@ export interface OpenSourceContribution {
 }
 
 export const openSourceStats: OpenSourceStat[] = [
-  { value: "4", label: "Merged Pull Requests" },
-  { value: "4", label: "Open Source Repositories" },
+  { value: "5", label: "Merged Pull Requests" },
+  { value: "5", label: "Open Source Repositories" },
   { value: "1", label: "Kubernetes SIGs Contribution" },
   { value: "Cloud, Infra & Backend", label: "Contributions" },
 ];
@@ -126,5 +126,29 @@ export const openSourceContributions: OpenSourceContribution[] = [
     technologies: ["Python", "Pydantic", "FastAPI", "pytest"],
     repositoryUrl: "https://github.com/esploro-group/bondfoundry",
     pullRequestUrl: "https://github.com/esploro-group/bondfoundry/pull/303",
+  },
+  {
+    id: "http-release-gate-201",
+    project: "HTTP Release Gate",
+    repositoryName: "ppsudipta/HTTP-Release-Gate",
+    organization: "ppsudipta",
+    organizationLabel: "Maintainer",
+    prNumber: "#201",
+    title: "feat: support custom HTTP headers from environment variables",
+    status: "Merged",
+    category: "CLI / HTTP Security & Testing",
+    description:
+      "Added repeatable --header-env NAME=VARIABLE CLI support for work requests with strict HTTP header validation, reserved header blocking, secret-safe logging, and probe/redirect isolation.",
+    technicalContributions: [
+      "Implemented repeatable --header-env NAME=VARIABLE CLI support for work requests.",
+      "Added HTTP header name and value validation and prevented case-insensitive duplicate headers.",
+      "Blocked reserved authentication, routing, and framing headers.",
+      "Prevented sensitive header values from appearing in logs and error reports, and excluded custom headers from readiness probes and redirects.",
+      "Added documentation and automated tests (12 request tests and 4 new header tests passing; 421 total suite tests, regression, and healthy lab scenarios verified).",
+      "Merged into ppsudipta/HTTP-Release-Gate (Closes #28; +192 / -5).",
+    ],
+    technologies: ["Python", "HTTP", "CLI", "Security", "Testing"],
+    repositoryUrl: "https://github.com/ppsudipta/HTTP-Release-Gate",
+    pullRequestUrl: "https://github.com/ppsudipta/HTTP-Release-Gate/pull/201",
   },
 ];
