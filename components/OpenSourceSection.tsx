@@ -89,6 +89,7 @@ export function OpenSourceSection({
                       <span className="break-all text-[#D4D4D8]">
                         {item.repositoryName}
                       </span>
+                      {item.role ? ` · ${item.role}` : ""}
                     </p>
                     <h3 className="text-project mt-1.5 text-[#F5F5F0]">
                       {item.project}
@@ -122,6 +123,17 @@ export function OpenSourceSection({
                       ))}
                     </ul>
                   </div>
+
+                  {item.maintainerFeedback ? (
+                    <blockquote className="mt-4 rounded-[12px] border border-[#F5D90A]/25 bg-[#0B0B0B] p-4">
+                      <p className="font-mono-code text-xs font-medium text-[#F5D90A]">
+                        Maintainer Feedback
+                      </p>
+                      <p className="mt-1.5 text-xs italic leading-relaxed text-[#E4E4E7] sm:text-sm">
+                        &ldquo;{item.maintainerFeedback}&rdquo;
+                      </p>
+                    </blockquote>
+                  ) : null}
 
                   <ul
                     aria-label={`${item.project} technologies`}

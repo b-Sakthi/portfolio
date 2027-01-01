@@ -9,20 +9,22 @@ export interface OpenSourceContribution {
   repositoryName: string;
   organization: string;
   organizationLabel: "Organization" | "Maintainer";
+  role?: string;
   prNumber: string;
   title: string;
   status: "Merged";
   category: string;
   description: string;
   technicalContributions: string[];
+  maintainerFeedback?: string;
   technologies: string[];
   repositoryUrl: string;
   pullRequestUrl: string;
 }
 
 export const openSourceStats: OpenSourceStat[] = [
-  { value: "5", label: "Merged Pull Requests" },
-  { value: "5", label: "Open Source Repositories" },
+  { value: "6", label: "Merged Pull Requests" },
+  { value: "6", label: "Open Source Repositories" },
   { value: "1", label: "Kubernetes SIGs Contribution" },
   { value: "Cloud, Infra & Backend", label: "Contributions" },
 ];
@@ -52,6 +54,62 @@ export const openSourceContributions: OpenSourceContribution[] = [
       "https://github.com/kubernetes-sigs/cluster-api-ipam-provider-in-cluster",
     pullRequestUrl:
       "https://github.com/kubernetes-sigs/cluster-api-ipam-provider-in-cluster/pull/432",
+  },
+  {
+    id: "enterprise-rag-engine-22",
+    project: "Enterprise RAG Engine",
+    repositoryName: "CyberAli-eng/enterprise-rag-engine",
+    organization: "CyberAli-eng",
+    organizationLabel: "Maintainer",
+    role: "Open Source Contributor",
+    prNumber: "#22",
+    title: "Pinecone Index Dimension Validation",
+    status: "Merged",
+    category: "AI / RAG & Vector Databases",
+    description:
+      "Implemented validation for mismatched Pinecone index and embedding dimensions, improved error handling, preserved existing index data, and maintained caching behaviour.",
+    technicalContributions: [
+      "Added descriptive validation errors.",
+      "Added 9 passing tests.",
+      "Resolved issue #19.",
+      "Successfully merged PR #22.",
+    ],
+    maintainerFeedback:
+      "Merged, thank you! Clear error, good tests, and two days early.",
+    technologies: [
+      "Python",
+      "Pinecone",
+      "RAG",
+      "Vector Databases",
+      "Testing",
+    ],
+    repositoryUrl: "https://github.com/CyberAli-eng/enterprise-rag-engine",
+    pullRequestUrl:
+      "https://github.com/CyberAli-eng/enterprise-rag-engine/pull/22",
+  },
+  {
+    id: "http-release-gate-201",
+    project: "HTTP Release Gate",
+    repositoryName: "ppsudipta/HTTP-Release-Gate",
+    organization: "ppsudipta",
+    organizationLabel: "Maintainer",
+    prNumber: "#201",
+    title: "feat: support custom HTTP headers from environment variables",
+    status: "Merged",
+    category: "CLI / HTTP Security & Testing",
+    description:
+      "Added repeatable --header-env NAME=VARIABLE CLI support for work requests with strict HTTP header validation, reserved header blocking, secret-safe logging, and probe/redirect isolation.",
+    technicalContributions: [
+      "Implemented repeatable --header-env NAME=VARIABLE CLI support for work requests.",
+      "Added HTTP header name and value validation and prevented case-insensitive duplicate headers.",
+      "Blocked reserved authentication, routing, and framing headers.",
+      "Prevented sensitive header values from appearing in logs and error reports, and excluded custom headers from readiness probes and redirects.",
+      "Added documentation and automated tests (12 request tests and 4 new header tests passing; 421 total suite tests, regression, and healthy lab scenarios verified).",
+      "Merged into ppsudipta/HTTP-Release-Gate (Closes #28; +192 / -5).",
+    ],
+    technologies: ["Python", "HTTP", "CLI", "Security", "Testing"],
+    repositoryUrl: "https://github.com/ppsudipta/HTTP-Release-Gate",
+    pullRequestUrl: "https://github.com/ppsudipta/HTTP-Release-Gate/pull/201",
   },
   {
     id: "pyinfra-2300",
@@ -126,29 +184,5 @@ export const openSourceContributions: OpenSourceContribution[] = [
     technologies: ["Python", "Pydantic", "FastAPI", "pytest"],
     repositoryUrl: "https://github.com/esploro-group/bondfoundry",
     pullRequestUrl: "https://github.com/esploro-group/bondfoundry/pull/303",
-  },
-  {
-    id: "http-release-gate-201",
-    project: "HTTP Release Gate",
-    repositoryName: "ppsudipta/HTTP-Release-Gate",
-    organization: "ppsudipta",
-    organizationLabel: "Maintainer",
-    prNumber: "#201",
-    title: "feat: support custom HTTP headers from environment variables",
-    status: "Merged",
-    category: "CLI / HTTP Security & Testing",
-    description:
-      "Added repeatable --header-env NAME=VARIABLE CLI support for work requests with strict HTTP header validation, reserved header blocking, secret-safe logging, and probe/redirect isolation.",
-    technicalContributions: [
-      "Implemented repeatable --header-env NAME=VARIABLE CLI support for work requests.",
-      "Added HTTP header name and value validation and prevented case-insensitive duplicate headers.",
-      "Blocked reserved authentication, routing, and framing headers.",
-      "Prevented sensitive header values from appearing in logs and error reports, and excluded custom headers from readiness probes and redirects.",
-      "Added documentation and automated tests (12 request tests and 4 new header tests passing; 421 total suite tests, regression, and healthy lab scenarios verified).",
-      "Merged into ppsudipta/HTTP-Release-Gate (Closes #28; +192 / -5).",
-    ],
-    technologies: ["Python", "HTTP", "CLI", "Security", "Testing"],
-    repositoryUrl: "https://github.com/ppsudipta/HTTP-Release-Gate",
-    pullRequestUrl: "https://github.com/ppsudipta/HTTP-Release-Gate/pull/201",
   },
 ];
