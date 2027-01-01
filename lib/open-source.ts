@@ -23,8 +23,8 @@ export interface OpenSourceContribution {
 }
 
 export const openSourceStats: OpenSourceStat[] = [
-  { value: "6", label: "Merged Pull Requests" },
-  { value: "6", label: "Open Source Repositories" },
+  { value: "7", label: "Merged Pull Requests" },
+  { value: "7", label: "Open Source Repositories" },
   { value: "1", label: "Kubernetes SIGs Contribution" },
   { value: "Cloud, Infra & Backend", label: "Contributions" },
 ];
@@ -184,5 +184,29 @@ export const openSourceContributions: OpenSourceContribution[] = [
     technologies: ["Python", "Pydantic", "FastAPI", "pytest"],
     repositoryUrl: "https://github.com/esploro-group/bondfoundry",
     pullRequestUrl: "https://github.com/esploro-group/bondfoundry/pull/303",
+  },
+  {
+    id: "enforra-124",
+    project: "Enforra",
+    repositoryName: "enforra/enforra",
+    organization: "enforra",
+    organizationLabel: "Organization",
+    prNumber: "#124",
+    title: "ci: run build and python-sdk checks on Windows",
+    status: "Merged",
+    category: "CI/CD / Cross-Platform DevOps",
+    description:
+      "Added Windows CI coverage for the Enforra build and Python SDK, updating GitHub Actions to run relevant checks on both Ubuntu and Windows while preserving existing Linux Node.js and Python version coverage.",
+    technicalContributions: [
+      "Added Windows CI coverage for the Enforra build and Python SDK.",
+      "Updated GitHub Actions to run relevant checks on both Ubuntu and Windows.",
+      "Preserved existing Linux Node.js and Python version coverage.",
+      "Improved Windows compatibility of Python SDK CI commands.",
+      "Added Git line-ending configuration using .gitattributes.",
+      "Merged into enforra/enforra on January 1, 2027 (commit 98dec87).",
+    ],
+    technologies: ["GitHub Actions", "CI/CD", "Python", "Windows", "Git"],
+    repositoryUrl: "https://github.com/enforra/enforra",
+    pullRequestUrl: "https://github.com/enforra/enforra/pull/124",
   },
 ];
