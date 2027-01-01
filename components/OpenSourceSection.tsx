@@ -66,9 +66,15 @@ export function OpenSourceSection({
                     </span>
 
                     <div className="flex items-center gap-2">
-                      <span className="font-mono-code rounded border border-[#2A2A2A] bg-[#0B0B0B] px-2.5 py-0.5 text-[11px] font-medium text-[#F5F5F0]">
+                      <a
+                        href={item.pullRequestUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View Pull Request ${item.prNumber} for ${item.project}`}
+                        className="font-mono-code rounded border border-[#2A2A2A] bg-[#0B0B0B] px-2.5 py-0.5 text-[11px] font-medium text-[#F5F5F0] transition-colors hover:border-[#F5D90A] hover:text-[#F5D90A]"
+                      >
                         PR {item.prNumber}
-                      </span>
+                      </a>
                       <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
                         <CheckCircle2
                           className="h-3.5 w-3.5"
@@ -86,9 +92,14 @@ export function OpenSourceSection({
                         {item.organization}
                       </span>{" "}
                       ·{" "}
-                      <span className="break-all text-[#D4D4D8]">
+                      <a
+                        href={item.repositoryUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="break-all text-[#D4D4D8] transition-colors hover:text-[#F5D90A] hover:underline"
+                      >
                         {item.repositoryName}
-                      </span>
+                      </a>
                       {item.role ? ` · ${item.role}` : ""}
                     </p>
                     <h3 className="text-project mt-1.5 text-[#F5F5F0]">

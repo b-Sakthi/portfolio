@@ -23,7 +23,7 @@ export interface OpenSourceContribution {
 }
 
 export const openSourceStats: OpenSourceStat[] = [
-  { value: "7", label: "Merged Pull Requests" },
+  { value: "8", label: "Merged Pull Requests" },
   { value: "7", label: "Open Source Repositories" },
   { value: "1", label: "Kubernetes SIGs Contribution" },
   { value: "Cloud, Infra & Backend", label: "Contributions" },
@@ -208,5 +208,27 @@ export const openSourceContributions: OpenSourceContribution[] = [
     technologies: ["GitHub Actions", "CI/CD", "Python", "Windows", "Git"],
     repositoryUrl: "https://github.com/enforra/enforra",
     pullRequestUrl: "https://github.com/enforra/enforra/pull/124",
+  },
+  {
+    id: "enforra-158",
+    project: "Enforra",
+    repositoryName: "enforra/enforra",
+    organization: "enforra",
+    organizationLabel: "Organization",
+    prNumber: "#158",
+    title: "docs: add Windows PowerShell activation instructions",
+    status: "Merged",
+    category: "Documentation / Developer Experience",
+    description:
+      "Added Windows PowerShell virtual environment creation and activation instructions across six Python integration and template READMEs, documenting the session-scoped execution policy workaround and validating on a real Windows environment.",
+    technicalContributions: [
+      "Added Windows PowerShell virtual environment creation and activation instructions across six Python integration and template READMEs.",
+      "Documented the session-scoped PowerShell execution policy workaround.",
+      "Validated the setup and activation instructions on a real Windows environment.",
+      "Merged into enforra/enforra on January 1, 2027 (Resolves #123).",
+    ],
+    technologies: ["PowerShell", "Python", "Windows", "Documentation"],
+    repositoryUrl: "https://github.com/enforra/enforra",
+    pullRequestUrl: "https://github.com/enforra/enforra/pull/158",
   },
 ];
