@@ -23,8 +23,8 @@ export interface OpenSourceContribution {
 }
 
 export const openSourceStats: OpenSourceStat[] = [
-  { value: "8", label: "Merged Pull Requests" },
-  { value: "7", label: "Open Source Repositories" },
+  { value: "9", label: "Merged Pull Requests" },
+  { value: "8", label: "Open Source Repositories" },
   { value: "1", label: "Kubernetes SIGs Contribution" },
   { value: "Cloud, Infra & Backend", label: "Contributions" },
 ];
@@ -230,5 +230,36 @@ export const openSourceContributions: OpenSourceContribution[] = [
     technologies: ["PowerShell", "Python", "Windows", "Documentation"],
     repositoryUrl: "https://github.com/enforra/enforra",
     pullRequestUrl: "https://github.com/enforra/enforra/pull/158",
+  },
+  {
+    id: "foundry-3040",
+    project: "Foundry",
+    repositoryName: "original-solutions/foundry",
+    organization: "original-solutions",
+    organizationLabel: "Organization",
+    prNumber: "#3040",
+    title: "fix(ci): keep only newest pending main check",
+    status: "Merged",
+    category: "CI/CD / GitHub Actions",
+    description:
+      "Contributed a CI scheduling improvement on the main branch to avoid unnecessary queued workflow executions while preserving running checks, release workflows, and PR-scoped concurrency.",
+    technicalContributions: [
+      "Prevented cancellation of already-running CI workflows on main while keeping only the newest pending main-branch commit in the CI queue.",
+      "Preserved independent CI runs for release commits and kept pull-request cancellation scoped to individual PRs.",
+      "Improved path-based test suite selection by traversing up to 20 first-parent commits to identify the latest fully successful commit, accounting for untested commit paths.",
+      "Added regression tests for CI scheduling, Git history traversal, merge queue candidates, and edge cases (including fake GitHub CLI, YAML, and Bash syntax checks).",
+      "Updated CI specifications and added Architecture Decision Record ADR 0219.",
+      "Merged into original-solutions/foundry on January 2, 2027 (commit 807f209; 11 GitHub Actions checks passed).",
+    ],
+    technologies: [
+      "GitHub Actions",
+      "CI/CD",
+      "Bash",
+      "Rust",
+      "Git",
+      "Automated Testing",
+    ],
+    repositoryUrl: "https://github.com/original-solutions/foundry",
+    pullRequestUrl: "https://github.com/original-solutions/foundry/pull/3040",
   },
 ];

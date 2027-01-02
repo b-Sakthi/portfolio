@@ -105,13 +105,18 @@ export function OpenSourceSection({
                     <h3 className="text-project mt-1.5 text-[#F5F5F0]">
                       {item.project}
                     </h3>
-                    <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#F5D90A]">
+                    <a
+                      href={item.pullRequestUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#F5D90A] transition-colors hover:text-[#FFE524] hover:underline"
+                    >
                       <GitPullRequest
                         className="h-4 w-4 shrink-0"
                         aria-hidden="true"
                       />
                       <span>{item.title}</span>
-                    </p>
+                    </a>
                   </div>
 
                   <p className="mt-3 text-sm leading-relaxed text-[#D4D4D8] md:text-[15px]">
