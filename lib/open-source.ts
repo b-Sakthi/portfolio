@@ -242,7 +242,7 @@ export const openSourceContributions: OpenSourceContribution[] = [
     status: "Merged",
     category: "CI/CD / GitHub Actions",
     description:
-      "Contributed a CI scheduling improvement on the main branch to avoid unnecessary queued workflow executions while preserving running checks, release workflows, and PR-scoped concurrency.",
+      "Fixed main-branch CI check-run accumulation by ensuring only the newest pending commit gets tested. Added regression tests and supporting documentation.",
     technicalContributions: [
       "Prevented cancellation of already-running CI workflows on main while keeping only the newest pending main-branch commit in the CI queue.",
       "Preserved independent CI runs for release commits and kept pull-request cancellation scoped to individual PRs.",
@@ -251,6 +251,8 @@ export const openSourceContributions: OpenSourceContribution[] = [
       "Updated CI specifications and added Architecture Decision Record ADR 0219.",
       "Merged into original-solutions/foundry on January 2, 2027 (commit 807f209; 11 GitHub Actions checks passed).",
     ],
+    maintainerFeedback:
+      "Maintainer-confirmed fix; scheduled for the next release.",
     technologies: [
       "GitHub Actions",
       "CI/CD",
